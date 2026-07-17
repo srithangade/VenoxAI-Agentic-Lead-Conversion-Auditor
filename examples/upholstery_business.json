@@ -1,0 +1,29 @@
+{
+  "case_id": "upholstery_business",
+  "description": "Synthetic custom upholstery shop with portfolio proof and a channel-switching quote intake process.",
+  "business_input": {
+    "business_name": "Juniper Stitch Workshop",
+    "industry": "Upholstery business",
+    "website_text": "The project gallery includes dated before-and-after photos. For a quote, customers must email project photos and then call the shop. There is no quote request form. The contact page uses a generic Learn More button.",
+    "crm_notes": "The owner tracks inquiries manually in a notebook and does not use a CRM. Completed and open quotes are not separated.",
+    "lead_process_notes": "Photo emails receive no automatic confirmation. Follow-up happens when the owner remembers, and response time is sometimes two business days.",
+    "expected_issues": [],
+    "privacy_acknowledgement": true
+  },
+  "expected_issues": [
+    "channel-switching quote request",
+    "generic call to action",
+    "missing quote confirmation",
+    "inconsistent follow-up process"
+  ],
+  "prohibited_claims": [
+    "The generic button causes every prospect to leave.",
+    "A CRM guarantees more sales."
+  ],
+  "expected_evidence_phrases": [
+    "For a quote, customers must email project photos and then call the shop.",
+    "There is no quote request form.",
+    "Photo emails receive no automatic confirmation."
+  ],
+  "human_acceptance_score": null
+}

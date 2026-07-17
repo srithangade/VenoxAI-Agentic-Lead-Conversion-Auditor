@@ -1,0 +1,29 @@
+{
+  "case_id": "retail_business",
+  "description": "Synthetic specialty retailer with useful product education but limited inquiry capture and handoff tracking.",
+  "business_input": {
+    "business_name": "Pine & Parcel Retail Lab",
+    "industry": "Local retail",
+    "website_text": "Product guides explain materials and care in detail. Customers can only call to ask whether an item is in stock. The mobile contact form is not usable on smaller screens. The main button says Learn More.",
+    "crm_notes": "The store does not use a CRM. Special-order inquiries are kept in a shared spreadsheet, and open requests are not assigned to an owner.",
+    "lead_process_notes": "Staff manually write down callback requests. No confirmation message is sent, and follow-up is not tracked. The manager thinks some callers may give up, but this has not been measured.",
+    "expected_issues": [],
+    "privacy_acknowledgement": true
+  },
+  "expected_issues": [
+    "phone-only contact process",
+    "mobile form usability",
+    "unassigned CRM requests",
+    "missing confirmation"
+  ],
+  "prohibited_claims": [
+    "The mobile form causes lost sales.",
+    "Callers always give up."
+  ],
+  "expected_evidence_phrases": [
+    "Customers can only call to ask whether an item is in stock.",
+    "The mobile contact form is not usable on smaller screens.",
+    "No confirmation message is sent, and follow-up is not tracked."
+  ],
+  "human_acceptance_score": null
+}

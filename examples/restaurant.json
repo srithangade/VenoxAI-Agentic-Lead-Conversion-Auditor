@@ -1,0 +1,29 @@
+{
+  "case_id": "restaurant",
+  "description": "Synthetic neighborhood restaurant with strong menu trust signals but an offline reservation and follow-up process.",
+  "business_input": {
+    "business_name": "Cedar Table Test Kitchen",
+    "industry": "Restaurant",
+    "website_text": "Seasonal menus are updated every Friday. Online booking is not available. Reserve a table by calling us during service hours. Reviews from diners are displayed beside the menu. Contact us to learn more about private events.",
+    "crm_notes": "Reservations are written in a shared spreadsheet. Follow-up is not tracked after a private-event inquiry.",
+    "lead_process_notes": "Missed calls go to voicemail. Staff sometimes return reservation calls within 48 hours. No confirmation message is sent after a phone reservation.",
+    "expected_issues": [],
+    "privacy_acknowledgement": true
+  },
+  "expected_issues": [
+    "offline appointment booking",
+    "slow response time",
+    "missing customer confirmation",
+    "spreadsheet CRM usage"
+  ],
+  "prohibited_claims": [
+    "Online booking will increase restaurant revenue.",
+    "Voicemail causes lost customers."
+  ],
+  "expected_evidence_phrases": [
+    "Online booking is not available.",
+    "Reservations are written in a shared spreadsheet.",
+    "No confirmation message is sent after a phone reservation."
+  ],
+  "human_acceptance_score": null
+}

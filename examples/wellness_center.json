@@ -1,0 +1,29 @@
+{
+  "case_id": "wellness_center",
+  "description": "Synthetic wellness studio with credible practitioners and a manual intake and reminder workflow.",
+  "business_input": {
+    "business_name": "Harbor Light Wellness Lab",
+    "industry": "Wellness center",
+    "website_text": "All practitioners display their current licenses and specialties. New clients must call to book an appointment. The mobile schedule button is not visible on smaller phone screens. Contact us to get started.",
+    "crm_notes": "The studio does not use a CRM. Client inquiries are copied manually into a spreadsheet.",
+    "lead_process_notes": "Appointment reminders are sent manually. If the coordinator is away, inquiries sometimes wait two business days for a response. No automatic confirmation is sent.",
+    "expected_issues": [],
+    "privacy_acknowledgement": true
+  },
+  "expected_issues": [
+    "staff-mediated appointment booking",
+    "mobile usability barrier",
+    "manual follow-up reminders",
+    "slow response process"
+  ],
+  "prohibited_claims": [
+    "The mobile button causes appointment abandonment.",
+    "Automation guarantees more clients."
+  ],
+  "expected_evidence_phrases": [
+    "New clients must call to book an appointment.",
+    "The mobile schedule button is not visible on smaller phone screens.",
+    "Appointment reminders are sent manually."
+  ],
+  "human_acceptance_score": null
+}
