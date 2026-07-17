@@ -7,9 +7,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
-from venoxai_auditor.cli import audit_main  # noqa: E402
+
+def main() -> int:
+    """Import after the source path is available for an uninstalled checkout."""
+
+    from venoxai_auditor.cli import audit_main
+
+    return audit_main()
 
 
 if __name__ == "__main__":
-    raise SystemExit(audit_main())
-
+    raise SystemExit(main())

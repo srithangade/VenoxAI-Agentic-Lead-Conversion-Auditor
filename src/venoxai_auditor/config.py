@@ -31,7 +31,7 @@ class Settings:
     output_cost_per_million: float | None = None
 
     @classmethod
-    def from_env(cls, mode: str | ProviderMode | None = None) -> "Settings":
+    def from_env(cls, mode: str | ProviderMode | None = None) -> Settings:
         """Load settings without ever reading or exposing the API key value."""
 
         load_dotenv()
@@ -66,4 +66,3 @@ def _optional_float(name: str) -> float | None:
     if value < 0:
         raise ConfigurationError(f"{name} cannot be negative.")
     return value
-

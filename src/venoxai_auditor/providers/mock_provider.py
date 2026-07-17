@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import re
 from collections.abc import Iterable
 from typing import TypeVar, cast
@@ -27,8 +26,8 @@ from venoxai_auditor.schemas import (
 )
 
 OutputT = TypeVar("OutputT", bound=BaseModel)
-CAUSAL_PATTERN = re.compile(
-    r"\b(causes?|caused|guarantees?|will (?:increase|decrease|double)|lost revenue|"
+HARD_CAUSAL_PATTERN = re.compile(
+    r"\b(causes?|caused|will (?:increase|decrease|double)|lost revenue|"
     r"costs? the business|responsible for)\b",
     re.IGNORECASE,
 )
@@ -280,7 +279,9 @@ class MockProvider(ModelProvider):
                 status = CriticStatus.REJECTED
                 explanation = "At least one evidence reference is unavailable to the critic."
                 missing = ["A valid evidence item for every referenced ID"]
-            elif CAUSAL_PATTERN.search(f"{finding.issue} {finding.reasoning_summary}"):
+            elif HARD_CAUSAL_PATTERN.search(
+                f"{finding.issue} {finding.recommendation} {finding.reasoning_summary}"
+            ):
                 status = CriticStatus.REJECTED
                 explanation = "The finding makes a causal or revenue claim not established by evidence."
                 missing = ["Independent evidence sufficient to support a causal claim"]

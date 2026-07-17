@@ -107,14 +107,14 @@ class ModelUsage(StrictModel):
     source: str = Field(default="unavailable", description="reported, approximate, mock, or unavailable")
 
     @model_validator(mode="after")
-    def set_total(self) -> "ModelUsage":
+    def set_total(self) -> ModelUsage:
         expected = self.input_tokens + self.output_tokens
         if self.total_tokens not in {0, expected}:
             raise ValueError("total_tokens must equal input_tokens plus output_tokens")
         self.total_tokens = expected
         return self
 
-    def __add__(self, other: "ModelUsage") -> "ModelUsage":
+    def __add__(self, other: ModelUsage) -> ModelUsage:
         cost = None
         if self.estimated_cost_usd is not None and other.estimated_cost_usd is not None:
             cost = self.estimated_cost_usd + other.estimated_cost_usd
@@ -146,7 +146,7 @@ class EvidenceCollection(StrictModel):
     mock_generated: bool = False
 
     @model_validator(mode="after")
-    def unique_ids(self) -> "EvidenceCollection":
+    def unique_ids(self) -> EvidenceCollection:
         ids = [item.evidence_id for item in self.items]
         if len(ids) != len(set(ids)):
             raise ValueError("Evidence IDs must be unique.")
@@ -177,7 +177,7 @@ class ConversionAnalysis(StrictModel):
     mock_generated: bool = False
 
     @model_validator(mode="after")
-    def unique_ids(self) -> "ConversionAnalysis":
+    def unique_ids(self) -> ConversionAnalysis:
         ids = [finding.finding_id for finding in self.findings]
         if len(ids) != len(set(ids)):
             raise ValueError("Finding IDs must be unique.")
@@ -197,7 +197,7 @@ class CriticReview(StrictModel):
     critic_confidence: Confidence
 
     @model_validator(mode="after")
-    def revision_matches_status(self) -> "CriticReview":
+    def revision_matches_status(self) -> CriticReview:
         if self.status == CriticStatus.REVISE and self.revised_finding is None:
             raise ValueError("A revise decision must include revised_finding.")
         if self.revised_finding and self.revised_finding.finding_id != self.finding_id:
@@ -279,6 +279,13 @@ class BaselineAuditReport(StrictModel):
     execution_trace: list[str] = Field(default_factory=list)
     errors: list[str] = Field(default_factory=list)
     external_actions_performed: bool = False
+
+    @field_validator("external_actions_performed")
+    @classmethod
+    def no_external_actions(cls, value: bool) -> bool:
+        if value:
+            raise ValueError("This review-only system cannot perform external business actions.")
+        return value
 
 
 class EvaluationCase(StrictModel):

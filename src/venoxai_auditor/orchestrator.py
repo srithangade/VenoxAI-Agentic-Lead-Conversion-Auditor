@@ -39,7 +39,7 @@ class AuditOrchestrator:
         self.baseline_agent = BaselineAgent(provider)
 
     @classmethod
-    def from_settings(cls, settings: Settings) -> "AuditOrchestrator":
+    def from_settings(cls, settings: Settings) -> AuditOrchestrator:
         provider: ModelProvider
         if settings.mode == ProviderMode.MOCK:
             provider = MockProvider(max_findings=settings.max_findings)
@@ -208,4 +208,3 @@ def _sum_usage(parts: Iterable[ModelUsage]) -> ModelUsage:
     for part in iterator:
         total = total + part
     return total
-

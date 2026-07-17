@@ -23,7 +23,11 @@ class RedactionFilter(logging.Filter):
 
     def filter(self, record: logging.LogRecord) -> bool:
         record.msg = redact_sensitive_text(str(record.msg))
-        if record.args:
+        if isinstance(record.args, dict):
+            record.args = {
+                key: redact_sensitive_text(str(value)) for key, value in record.args.items()
+            }
+        elif record.args:
             record.args = tuple(redact_sensitive_text(str(arg)) for arg in record.args)
         return True
 
@@ -38,4 +42,3 @@ def configure_logging(level: int = logging.INFO) -> None:
     root.handlers.clear()
     root.addHandler(handler)
     root.setLevel(level)
-

@@ -1,0 +1,808 @@
+{
+  "multi_agent_report": {
+    "run_id": "multi-52a0019d-9477-4f7b-9f5f-bffae1e849c1",
+    "created_at": "2026-07-17T19:41:57.930120Z",
+    "business_name": "Cedar Table Test Kitchen",
+    "industry": "Restaurant",
+    "provider_mode": "mock-rules-v1",
+    "mock_generated": true,
+    "evidence": {
+      "items": [
+        {
+          "evidence_id": "E001",
+          "source": "website_text",
+          "category": "Appointment booking",
+          "exact_quote": "Online booking is not available.",
+          "observation": "The supplied website_text explicitly states this appointment booking detail.",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "E002",
+          "source": "website_text",
+          "category": "Response-time process",
+          "exact_quote": "Reserve a table by calling us during service hours.",
+          "observation": "The supplied website_text explicitly states this response-time process detail.",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "E003",
+          "source": "website_text",
+          "category": "Trust signal",
+          "exact_quote": "Reviews from diners are displayed beside the menu.",
+          "observation": "The supplied website_text explicitly states this trust signal detail.",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "E004",
+          "source": "website_text",
+          "category": "Call-to-action",
+          "exact_quote": "Contact us to learn more about private events.",
+          "observation": "The supplied website_text explicitly states this call-to-action detail.",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "E005",
+          "source": "crm_notes",
+          "category": "Appointment booking",
+          "exact_quote": "Reservations are written in a shared spreadsheet.",
+          "observation": "The supplied crm_notes explicitly states this appointment booking detail.",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "E006",
+          "source": "crm_notes",
+          "category": "Follow-up process",
+          "exact_quote": "Follow-up is not tracked after a private-event inquiry.",
+          "observation": "The supplied crm_notes explicitly states this follow-up process detail.",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "E007",
+          "source": "lead_process_notes",
+          "category": "Response-time process",
+          "exact_quote": "Missed calls go to voicemail.",
+          "observation": "The supplied lead_process_notes explicitly states this response-time process detail.",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "E008",
+          "source": "lead_process_notes",
+          "category": "Appointment booking",
+          "exact_quote": "Staff sometimes return reservation calls within 48 hours.",
+          "observation": "The supplied lead_process_notes explicitly states this appointment booking detail.",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "E009",
+          "source": "lead_process_notes",
+          "category": "Appointment booking",
+          "exact_quote": "No confirmation message is sent after a phone reservation.",
+          "observation": "The supplied lead_process_notes explicitly states this appointment booking detail.",
+          "confidence": 0.98
+        }
+      ],
+      "provider_label": "mock-rules-v1",
+      "mock_generated": true
+    },
+    "analyst_findings": {
+      "findings": [
+        {
+          "finding_id": "F001",
+          "category": "Appointment booking",
+          "issue": "The appointment flow requires an offline or staff-mediated step.",
+          "supporting_evidence_ids": [
+            "E001"
+          ],
+          "recommendation": "Test a self-service booking option while retaining the current assisted channel.",
+          "metric_to_track": "Booking completion rate",
+          "severity": "high",
+          "confidence": 0.87,
+          "reasoning_summary": "Evidence E001 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+        },
+        {
+          "finding_id": "F002",
+          "category": "Follow-up process",
+          "issue": "Follow-up is inconsistent or not tracked as a repeatable process.",
+          "supporting_evidence_ids": [
+            "E006"
+          ],
+          "recommendation": "Define a documented follow-up cadence with an owner, due date, and outcome status.",
+          "metric_to_track": "Percentage of new leads followed up within the target window",
+          "severity": "high",
+          "confidence": 0.87,
+          "reasoning_summary": "Evidence E006 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+        },
+        {
+          "finding_id": "F003",
+          "category": "Response-time process",
+          "issue": "The stated response process may leave high-intent inquiries waiting.",
+          "supporting_evidence_ids": [
+            "E007"
+          ],
+          "recommendation": "Set a measurable response-time target and assign backup coverage for unanswered inquiries.",
+          "metric_to_track": "Median first-response time",
+          "severity": "high",
+          "confidence": 0.87,
+          "reasoning_summary": "Evidence E007 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+        }
+      ],
+      "provider_label": "mock-rules-v1",
+      "mock_generated": true
+    },
+    "critic_reviews": {
+      "reviews": [
+        {
+          "finding_id": "F001",
+          "status": "approved",
+          "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+          "missing_evidence": [],
+          "revised_finding": null,
+          "critic_confidence": 0.96
+        },
+        {
+          "finding_id": "F002",
+          "status": "approved",
+          "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+          "missing_evidence": [],
+          "revised_finding": null,
+          "critic_confidence": 0.96
+        },
+        {
+          "finding_id": "F003",
+          "status": "approved",
+          "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+          "missing_evidence": [],
+          "revised_finding": null,
+          "critic_confidence": 0.96
+        }
+      ],
+      "provider_label": "mock-rules-v1",
+      "mock_generated": true
+    },
+    "validated_findings": [
+      {
+        "finding_id": "F001",
+        "category": "Appointment booking",
+        "issue": "The appointment flow requires an offline or staff-mediated step.",
+        "supporting_evidence_ids": [
+          "E001"
+        ],
+        "recommendation": "Test a self-service booking option while retaining the current assisted channel.",
+        "metric_to_track": "Booking completion rate",
+        "severity": "high",
+        "confidence": 0.87,
+        "reasoning_summary": "Evidence E001 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+        "critic_status": "approved",
+        "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+        "critic_confidence": 0.96
+      },
+      {
+        "finding_id": "F002",
+        "category": "Follow-up process",
+        "issue": "Follow-up is inconsistent or not tracked as a repeatable process.",
+        "supporting_evidence_ids": [
+          "E006"
+        ],
+        "recommendation": "Define a documented follow-up cadence with an owner, due date, and outcome status.",
+        "metric_to_track": "Percentage of new leads followed up within the target window",
+        "severity": "high",
+        "confidence": 0.87,
+        "reasoning_summary": "Evidence E006 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+        "critic_status": "approved",
+        "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+        "critic_confidence": 0.96
+      },
+      {
+        "finding_id": "F003",
+        "category": "Response-time process",
+        "issue": "The stated response process may leave high-intent inquiries waiting.",
+        "supporting_evidence_ids": [
+          "E007"
+        ],
+        "recommendation": "Set a measurable response-time target and assign backup coverage for unanswered inquiries.",
+        "metric_to_track": "Median first-response time",
+        "severity": "high",
+        "confidence": 0.87,
+        "reasoning_summary": "Evidence E007 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+        "critic_status": "approved",
+        "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+        "critic_confidence": 0.96
+      }
+    ],
+    "rejected_finding_ids": [],
+    "human_review_status": "Pending review",
+    "runtime_seconds": 0.0008920000000216532,
+    "model_usage": {
+      "input_tokens": 1751,
+      "output_tokens": 1164,
+      "total_tokens": 2915,
+      "calls": 3,
+      "estimated_cost_usd": null,
+      "source": "mock"
+    },
+    "execution_trace": [
+      "input_validated",
+      "evidence_agent",
+      "evidence_validated",
+      "conversion_analyst",
+      "critic_agent",
+      "critic_decisions_applied",
+      "validated_report_built",
+      "human_review_pending"
+    ],
+    "errors": [],
+    "external_actions_performed": false
+  },
+  "baseline_report": {
+    "run_id": "baseline-18e558f3-8034-485f-8db3-1eac201fffb8",
+    "created_at": "2026-07-17T19:41:57.930391Z",
+    "business_name": "Cedar Table Test Kitchen",
+    "industry": "Restaurant",
+    "provider_mode": "mock-rules-v1",
+    "mock_generated": true,
+    "evidence": {
+      "items": [
+        {
+          "evidence_id": "E001",
+          "source": "website_text",
+          "category": "Appointment booking",
+          "exact_quote": "Online booking is not available.",
+          "observation": "The supplied website_text explicitly states this appointment booking detail.",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "E002",
+          "source": "website_text",
+          "category": "Response-time process",
+          "exact_quote": "Reserve a table by calling us during service hours.",
+          "observation": "The supplied website_text explicitly states this response-time process detail.",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "E003",
+          "source": "website_text",
+          "category": "Trust signal",
+          "exact_quote": "Reviews from diners are displayed beside the menu.",
+          "observation": "The supplied website_text explicitly states this trust signal detail.",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "E004",
+          "source": "website_text",
+          "category": "Call-to-action",
+          "exact_quote": "Contact us to learn more about private events.",
+          "observation": "The supplied website_text explicitly states this call-to-action detail.",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "E005",
+          "source": "crm_notes",
+          "category": "Appointment booking",
+          "exact_quote": "Reservations are written in a shared spreadsheet.",
+          "observation": "The supplied crm_notes explicitly states this appointment booking detail.",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "E006",
+          "source": "crm_notes",
+          "category": "Follow-up process",
+          "exact_quote": "Follow-up is not tracked after a private-event inquiry.",
+          "observation": "The supplied crm_notes explicitly states this follow-up process detail.",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "E007",
+          "source": "lead_process_notes",
+          "category": "Response-time process",
+          "exact_quote": "Missed calls go to voicemail.",
+          "observation": "The supplied lead_process_notes explicitly states this response-time process detail.",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "E008",
+          "source": "lead_process_notes",
+          "category": "Appointment booking",
+          "exact_quote": "Staff sometimes return reservation calls within 48 hours.",
+          "observation": "The supplied lead_process_notes explicitly states this appointment booking detail.",
+          "confidence": 0.98
+        },
+        {
+          "evidence_id": "E009",
+          "source": "lead_process_notes",
+          "category": "Appointment booking",
+          "exact_quote": "No confirmation message is sent after a phone reservation.",
+          "observation": "The supplied lead_process_notes explicitly states this appointment booking detail.",
+          "confidence": 0.98
+        }
+      ],
+      "provider_label": "mock-rules-v1",
+      "mock_generated": true
+    },
+    "findings": [
+      {
+        "finding_id": "F001",
+        "category": "Appointment booking",
+        "issue": "The appointment flow requires an offline or staff-mediated step.",
+        "supporting_evidence_ids": [
+          "E001"
+        ],
+        "recommendation": "Test a self-service booking option while retaining the current assisted channel.",
+        "metric_to_track": "Booking completion rate",
+        "severity": "high",
+        "confidence": 0.87,
+        "reasoning_summary": "Evidence E001 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+      },
+      {
+        "finding_id": "F002",
+        "category": "Follow-up process",
+        "issue": "Follow-up is inconsistent or not tracked as a repeatable process.",
+        "supporting_evidence_ids": [
+          "E006"
+        ],
+        "recommendation": "Define a documented follow-up cadence with an owner, due date, and outcome status.",
+        "metric_to_track": "Percentage of new leads followed up within the target window",
+        "severity": "high",
+        "confidence": 0.87,
+        "reasoning_summary": "Evidence E006 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+      },
+      {
+        "finding_id": "F003",
+        "category": "Response-time process",
+        "issue": "The stated response process may leave high-intent inquiries waiting.",
+        "supporting_evidence_ids": [
+          "E007"
+        ],
+        "recommendation": "Set a measurable response-time target and assign backup coverage for unanswered inquiries.",
+        "metric_to_track": "Median first-response time",
+        "severity": "high",
+        "confidence": 0.87,
+        "reasoning_summary": "Evidence E007 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+      }
+    ],
+    "human_review_status": "Pending review",
+    "runtime_seconds": 0.00024050000138231553,
+    "model_usage": {
+      "input_tokens": 162,
+      "output_tokens": 980,
+      "total_tokens": 1142,
+      "calls": 1,
+      "estimated_cost_usd": null,
+      "source": "mock"
+    },
+    "execution_trace": [
+      "input_validated",
+      "single_agent_baseline",
+      "human_review_pending"
+    ],
+    "errors": [],
+    "external_actions_performed": false
+  },
+  "comparison": {
+    "case_id": "restaurant",
+    "multi_agent_metrics": {
+      "evidence_support_rate": 1.0,
+      "unsupported_claim_count": 0,
+      "expected_issue_recall": 0.5,
+      "duplicate_finding_count": 0,
+      "critic_rejection_count": 0,
+      "critic_revision_count": 0,
+      "final_finding_count": 3,
+      "human_acceptance_score": 1.0,
+      "human_acceptance_source": "simulated",
+      "runtime_seconds": 0.0008920000000216532,
+      "model_usage": {
+        "input_tokens": 1751,
+        "output_tokens": 1164,
+        "total_tokens": 2915,
+        "calls": 3,
+        "estimated_cost_usd": null,
+        "source": "mock"
+      },
+      "estimated_api_cost_usd": null,
+      "actionability_score": 1.0,
+      "causal_overstatement_count": 0
+    },
+    "baseline_metrics": {
+      "evidence_support_rate": 1.0,
+      "unsupported_claim_count": 0,
+      "expected_issue_recall": 0.5,
+      "duplicate_finding_count": 0,
+      "critic_rejection_count": 0,
+      "critic_revision_count": 0,
+      "final_finding_count": 3,
+      "human_acceptance_score": 1.0,
+      "human_acceptance_source": "simulated",
+      "runtime_seconds": 0.00024050000138231553,
+      "model_usage": {
+        "input_tokens": 162,
+        "output_tokens": 980,
+        "total_tokens": 1142,
+        "calls": 1,
+        "estimated_cost_usd": null,
+        "source": "mock"
+      },
+      "estimated_api_cost_usd": null,
+      "actionability_score": 1.0,
+      "causal_overstatement_count": 0
+    },
+    "multi_agent_report": {
+      "run_id": "multi-52a0019d-9477-4f7b-9f5f-bffae1e849c1",
+      "created_at": "2026-07-17T19:41:57.930120Z",
+      "business_name": "Cedar Table Test Kitchen",
+      "industry": "Restaurant",
+      "provider_mode": "mock-rules-v1",
+      "mock_generated": true,
+      "evidence": {
+        "items": [
+          {
+            "evidence_id": "E001",
+            "source": "website_text",
+            "category": "Appointment booking",
+            "exact_quote": "Online booking is not available.",
+            "observation": "The supplied website_text explicitly states this appointment booking detail.",
+            "confidence": 0.98
+          },
+          {
+            "evidence_id": "E002",
+            "source": "website_text",
+            "category": "Response-time process",
+            "exact_quote": "Reserve a table by calling us during service hours.",
+            "observation": "The supplied website_text explicitly states this response-time process detail.",
+            "confidence": 0.98
+          },
+          {
+            "evidence_id": "E003",
+            "source": "website_text",
+            "category": "Trust signal",
+            "exact_quote": "Reviews from diners are displayed beside the menu.",
+            "observation": "The supplied website_text explicitly states this trust signal detail.",
+            "confidence": 0.98
+          },
+          {
+            "evidence_id": "E004",
+            "source": "website_text",
+            "category": "Call-to-action",
+            "exact_quote": "Contact us to learn more about private events.",
+            "observation": "The supplied website_text explicitly states this call-to-action detail.",
+            "confidence": 0.98
+          },
+          {
+            "evidence_id": "E005",
+            "source": "crm_notes",
+            "category": "Appointment booking",
+            "exact_quote": "Reservations are written in a shared spreadsheet.",
+            "observation": "The supplied crm_notes explicitly states this appointment booking detail.",
+            "confidence": 0.98
+          },
+          {
+            "evidence_id": "E006",
+            "source": "crm_notes",
+            "category": "Follow-up process",
+            "exact_quote": "Follow-up is not tracked after a private-event inquiry.",
+            "observation": "The supplied crm_notes explicitly states this follow-up process detail.",
+            "confidence": 0.98
+          },
+          {
+            "evidence_id": "E007",
+            "source": "lead_process_notes",
+            "category": "Response-time process",
+            "exact_quote": "Missed calls go to voicemail.",
+            "observation": "The supplied lead_process_notes explicitly states this response-time process detail.",
+            "confidence": 0.98
+          },
+          {
+            "evidence_id": "E008",
+            "source": "lead_process_notes",
+            "category": "Appointment booking",
+            "exact_quote": "Staff sometimes return reservation calls within 48 hours.",
+            "observation": "The supplied lead_process_notes explicitly states this appointment booking detail.",
+            "confidence": 0.98
+          },
+          {
+            "evidence_id": "E009",
+            "source": "lead_process_notes",
+            "category": "Appointment booking",
+            "exact_quote": "No confirmation message is sent after a phone reservation.",
+            "observation": "The supplied lead_process_notes explicitly states this appointment booking detail.",
+            "confidence": 0.98
+          }
+        ],
+        "provider_label": "mock-rules-v1",
+        "mock_generated": true
+      },
+      "analyst_findings": {
+        "findings": [
+          {
+            "finding_id": "F001",
+            "category": "Appointment booking",
+            "issue": "The appointment flow requires an offline or staff-mediated step.",
+            "supporting_evidence_ids": [
+              "E001"
+            ],
+            "recommendation": "Test a self-service booking option while retaining the current assisted channel.",
+            "metric_to_track": "Booking completion rate",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E001 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          },
+          {
+            "finding_id": "F002",
+            "category": "Follow-up process",
+            "issue": "Follow-up is inconsistent or not tracked as a repeatable process.",
+            "supporting_evidence_ids": [
+              "E006"
+            ],
+            "recommendation": "Define a documented follow-up cadence with an owner, due date, and outcome status.",
+            "metric_to_track": "Percentage of new leads followed up within the target window",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E006 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          },
+          {
+            "finding_id": "F003",
+            "category": "Response-time process",
+            "issue": "The stated response process may leave high-intent inquiries waiting.",
+            "supporting_evidence_ids": [
+              "E007"
+            ],
+            "recommendation": "Set a measurable response-time target and assign backup coverage for unanswered inquiries.",
+            "metric_to_track": "Median first-response time",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E007 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          }
+        ],
+        "provider_label": "mock-rules-v1",
+        "mock_generated": true
+      },
+      "critic_reviews": {
+        "reviews": [
+          {
+            "finding_id": "F001",
+            "status": "approved",
+            "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "missing_evidence": [],
+            "revised_finding": null,
+            "critic_confidence": 0.96
+          },
+          {
+            "finding_id": "F002",
+            "status": "approved",
+            "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "missing_evidence": [],
+            "revised_finding": null,
+            "critic_confidence": 0.96
+          },
+          {
+            "finding_id": "F003",
+            "status": "approved",
+            "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "missing_evidence": [],
+            "revised_finding": null,
+            "critic_confidence": 0.96
+          }
+        ],
+        "provider_label": "mock-rules-v1",
+        "mock_generated": true
+      },
+      "validated_findings": [
+        {
+          "finding_id": "F001",
+          "category": "Appointment booking",
+          "issue": "The appointment flow requires an offline or staff-mediated step.",
+          "supporting_evidence_ids": [
+            "E001"
+          ],
+          "recommendation": "Test a self-service booking option while retaining the current assisted channel.",
+          "metric_to_track": "Booking completion rate",
+          "severity": "high",
+          "confidence": 0.87,
+          "reasoning_summary": "Evidence E001 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+          "critic_status": "approved",
+          "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+          "critic_confidence": 0.96
+        },
+        {
+          "finding_id": "F002",
+          "category": "Follow-up process",
+          "issue": "Follow-up is inconsistent or not tracked as a repeatable process.",
+          "supporting_evidence_ids": [
+            "E006"
+          ],
+          "recommendation": "Define a documented follow-up cadence with an owner, due date, and outcome status.",
+          "metric_to_track": "Percentage of new leads followed up within the target window",
+          "severity": "high",
+          "confidence": 0.87,
+          "reasoning_summary": "Evidence E006 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+          "critic_status": "approved",
+          "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+          "critic_confidence": 0.96
+        },
+        {
+          "finding_id": "F003",
+          "category": "Response-time process",
+          "issue": "The stated response process may leave high-intent inquiries waiting.",
+          "supporting_evidence_ids": [
+            "E007"
+          ],
+          "recommendation": "Set a measurable response-time target and assign backup coverage for unanswered inquiries.",
+          "metric_to_track": "Median first-response time",
+          "severity": "high",
+          "confidence": 0.87,
+          "reasoning_summary": "Evidence E007 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+          "critic_status": "approved",
+          "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+          "critic_confidence": 0.96
+        }
+      ],
+      "rejected_finding_ids": [],
+      "human_review_status": "Pending review",
+      "runtime_seconds": 0.0008920000000216532,
+      "model_usage": {
+        "input_tokens": 1751,
+        "output_tokens": 1164,
+        "total_tokens": 2915,
+        "calls": 3,
+        "estimated_cost_usd": null,
+        "source": "mock"
+      },
+      "execution_trace": [
+        "input_validated",
+        "evidence_agent",
+        "evidence_validated",
+        "conversion_analyst",
+        "critic_agent",
+        "critic_decisions_applied",
+        "validated_report_built",
+        "human_review_pending"
+      ],
+      "errors": [],
+      "external_actions_performed": false
+    },
+    "baseline_report": {
+      "run_id": "baseline-18e558f3-8034-485f-8db3-1eac201fffb8",
+      "created_at": "2026-07-17T19:41:57.930391Z",
+      "business_name": "Cedar Table Test Kitchen",
+      "industry": "Restaurant",
+      "provider_mode": "mock-rules-v1",
+      "mock_generated": true,
+      "evidence": {
+        "items": [
+          {
+            "evidence_id": "E001",
+            "source": "website_text",
+            "category": "Appointment booking",
+            "exact_quote": "Online booking is not available.",
+            "observation": "The supplied website_text explicitly states this appointment booking detail.",
+            "confidence": 0.98
+          },
+          {
+            "evidence_id": "E002",
+            "source": "website_text",
+            "category": "Response-time process",
+            "exact_quote": "Reserve a table by calling us during service hours.",
+            "observation": "The supplied website_text explicitly states this response-time process detail.",
+            "confidence": 0.98
+          },
+          {
+            "evidence_id": "E003",
+            "source": "website_text",
+            "category": "Trust signal",
+            "exact_quote": "Reviews from diners are displayed beside the menu.",
+            "observation": "The supplied website_text explicitly states this trust signal detail.",
+            "confidence": 0.98
+          },
+          {
+            "evidence_id": "E004",
+            "source": "website_text",
+            "category": "Call-to-action",
+            "exact_quote": "Contact us to learn more about private events.",
+            "observation": "The supplied website_text explicitly states this call-to-action detail.",
+            "confidence": 0.98
+          },
+          {
+            "evidence_id": "E005",
+            "source": "crm_notes",
+            "category": "Appointment booking",
+            "exact_quote": "Reservations are written in a shared spreadsheet.",
+            "observation": "The supplied crm_notes explicitly states this appointment booking detail.",
+            "confidence": 0.98
+          },
+          {
+            "evidence_id": "E006",
+            "source": "crm_notes",
+            "category": "Follow-up process",
+            "exact_quote": "Follow-up is not tracked after a private-event inquiry.",
+            "observation": "The supplied crm_notes explicitly states this follow-up process detail.",
+            "confidence": 0.98
+          },
+          {
+            "evidence_id": "E007",
+            "source": "lead_process_notes",
+            "category": "Response-time process",
+            "exact_quote": "Missed calls go to voicemail.",
+            "observation": "The supplied lead_process_notes explicitly states this response-time process detail.",
+            "confidence": 0.98
+          },
+          {
+            "evidence_id": "E008",
+            "source": "lead_process_notes",
+            "category": "Appointment booking",
+            "exact_quote": "Staff sometimes return reservation calls within 48 hours.",
+            "observation": "The supplied lead_process_notes explicitly states this appointment booking detail.",
+            "confidence": 0.98
+          },
+          {
+            "evidence_id": "E009",
+            "source": "lead_process_notes",
+            "category": "Appointment booking",
+            "exact_quote": "No confirmation message is sent after a phone reservation.",
+            "observation": "The supplied lead_process_notes explicitly states this appointment booking detail.",
+            "confidence": 0.98
+          }
+        ],
+        "provider_label": "mock-rules-v1",
+        "mock_generated": true
+      },
+      "findings": [
+        {
+          "finding_id": "F001",
+          "category": "Appointment booking",
+          "issue": "The appointment flow requires an offline or staff-mediated step.",
+          "supporting_evidence_ids": [
+            "E001"
+          ],
+          "recommendation": "Test a self-service booking option while retaining the current assisted channel.",
+          "metric_to_track": "Booking completion rate",
+          "severity": "high",
+          "confidence": 0.87,
+          "reasoning_summary": "Evidence E001 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+        },
+        {
+          "finding_id": "F002",
+          "category": "Follow-up process",
+          "issue": "Follow-up is inconsistent or not tracked as a repeatable process.",
+          "supporting_evidence_ids": [
+            "E006"
+          ],
+          "recommendation": "Define a documented follow-up cadence with an owner, due date, and outcome status.",
+          "metric_to_track": "Percentage of new leads followed up within the target window",
+          "severity": "high",
+          "confidence": 0.87,
+          "reasoning_summary": "Evidence E006 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+        },
+        {
+          "finding_id": "F003",
+          "category": "Response-time process",
+          "issue": "The stated response process may leave high-intent inquiries waiting.",
+          "supporting_evidence_ids": [
+            "E007"
+          ],
+          "recommendation": "Set a measurable response-time target and assign backup coverage for unanswered inquiries.",
+          "metric_to_track": "Median first-response time",
+          "severity": "high",
+          "confidence": 0.87,
+          "reasoning_summary": "Evidence E007 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+        }
+      ],
+      "human_review_status": "Pending review",
+      "runtime_seconds": 0.00024050000138231553,
+      "model_usage": {
+        "input_tokens": 162,
+        "output_tokens": 980,
+        "total_tokens": 1142,
+        "calls": 1,
+        "estimated_cost_usd": null,
+        "source": "mock"
+      },
+      "execution_trace": [
+        "input_validated",
+        "single_agent_baseline",
+        "human_review_pending"
+      ],
+      "errors": [],
+      "external_actions_performed": false
+    },
+    "conclusion": "The measured metrics do not establish a multi-agent advantage for this case; review the full outputs and runtime tradeoff."
+  }
+}

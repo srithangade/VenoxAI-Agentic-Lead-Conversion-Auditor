@@ -1,0 +1,3207 @@
+{
+  "generated_at": "2026-07-17T19:41:59.523852Z",
+  "mode": "mock-rules-v1",
+  "case_results": [
+    {
+      "case_id": "hvac_company",
+      "multi_agent_metrics": {
+        "evidence_support_rate": 1.0,
+        "unsupported_claim_count": 0,
+        "expected_issue_recall": 0.75,
+        "duplicate_finding_count": 0,
+        "critic_rejection_count": 0,
+        "critic_revision_count": 0,
+        "final_finding_count": 4,
+        "human_acceptance_score": 1.0,
+        "human_acceptance_source": "simulated",
+        "runtime_seconds": 0.0010256999994453508,
+        "model_usage": {
+          "input_tokens": 1772,
+          "output_tokens": 1291,
+          "total_tokens": 3063,
+          "calls": 3,
+          "estimated_cost_usd": null,
+          "source": "mock"
+        },
+        "estimated_api_cost_usd": null,
+        "actionability_score": 1.0,
+        "causal_overstatement_count": 0
+      },
+      "baseline_metrics": {
+        "evidence_support_rate": 1.0,
+        "unsupported_claim_count": 0,
+        "expected_issue_recall": 0.75,
+        "duplicate_finding_count": 0,
+        "critic_rejection_count": 0,
+        "critic_revision_count": 0,
+        "final_finding_count": 4,
+        "human_acceptance_score": 1.0,
+        "human_acceptance_source": "simulated",
+        "runtime_seconds": 0.0002663000013853889,
+        "model_usage": {
+          "input_tokens": 168,
+          "output_tokens": 1056,
+          "total_tokens": 1224,
+          "calls": 1,
+          "estimated_cost_usd": null,
+          "source": "mock"
+        },
+        "estimated_api_cost_usd": null,
+        "actionability_score": 1.0,
+        "causal_overstatement_count": 0
+      },
+      "multi_agent_report": {
+        "run_id": "multi-4c70510e-9ddb-4828-8952-8de4701e466c",
+        "created_at": "2026-07-17T19:41:59.514708Z",
+        "business_name": "North Ridge Climate Works",
+        "industry": "HVAC company",
+        "provider_mode": "mock-rules-v1",
+        "mock_generated": true,
+        "evidence": {
+          "items": [
+            {
+              "evidence_id": "E001",
+              "source": "website_text",
+              "category": "Trust signal",
+              "exact_quote": "We are licensed and insured for residential heating and cooling work.",
+              "observation": "The supplied website_text explicitly states this trust signal detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E002",
+              "source": "website_text",
+              "category": "Quote request",
+              "exact_quote": "Customers must call for a quote; there is no online estimate form.",
+              "observation": "The supplied website_text explicitly states this quote request detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E003",
+              "source": "website_text",
+              "category": "Call-to-action",
+              "exact_quote": "Contact us for help.",
+              "observation": "The supplied website_text explicitly states this call-to-action detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E004",
+              "source": "crm_notes",
+              "category": "CRM usage",
+              "exact_quote": "Lead records are stored in a spreadsheet with no consistent pipeline stage.",
+              "observation": "The supplied crm_notes explicitly states this crm usage detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E005",
+              "source": "crm_notes",
+              "category": "Quote request",
+              "exact_quote": "The company does not track which quotes receive follow-up.",
+              "observation": "The supplied crm_notes explicitly states this quote request detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E006",
+              "source": "lead_process_notes",
+              "category": "Response-time process",
+              "exact_quote": "After-hours calls go to voicemail.",
+              "observation": "The supplied lead_process_notes explicitly states this response-time process detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E007",
+              "source": "lead_process_notes",
+              "category": "Automation",
+              "exact_quote": "A dispatcher manually assigns each inquiry.",
+              "observation": "The supplied lead_process_notes explicitly states this automation detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E008",
+              "source": "lead_process_notes",
+              "category": "Response-time process",
+              "exact_quote": "Response time is not measured, and customers sometimes call again for a status update.",
+              "observation": "The supplied lead_process_notes explicitly states this response-time process detail.",
+              "confidence": 0.98
+            }
+          ],
+          "provider_label": "mock-rules-v1",
+          "mock_generated": true
+        },
+        "analyst_findings": {
+          "findings": [
+            {
+              "finding_id": "F001",
+              "category": "Quote request",
+              "issue": "The quote-request flow asks prospects to switch channels or lacks structured intake.",
+              "supporting_evidence_ids": [
+                "E002"
+              ],
+              "recommendation": "Add a concise quote form that collects project type, timing, and preferred contact method.",
+              "metric_to_track": "Qualified quote requests per week",
+              "severity": "high",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E002 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            },
+            {
+              "finding_id": "F002",
+              "category": "CRM usage",
+              "issue": "Lead status is stored in a system that does not provide a consistent pipeline view.",
+              "supporting_evidence_ids": [
+                "E004"
+              ],
+              "recommendation": "Pilot a minimal pipeline with stages, owner, next action, and last-contact date.",
+              "metric_to_track": "Percentage of open leads with a documented next action",
+              "severity": "medium",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E004 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            },
+            {
+              "finding_id": "F003",
+              "category": "Response-time process",
+              "issue": "The stated response process may leave high-intent inquiries waiting.",
+              "supporting_evidence_ids": [
+                "E006"
+              ],
+              "recommendation": "Set a measurable response-time target and assign backup coverage for unanswered inquiries.",
+              "metric_to_track": "Median first-response time",
+              "severity": "high",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E006 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            },
+            {
+              "finding_id": "F004",
+              "category": "Automation",
+              "issue": "A repetitive lead-handling step is performed manually.",
+              "supporting_evidence_ids": [
+                "E007"
+              ],
+              "recommendation": "Automate only the acknowledgment or task-creation step, retaining human approval for outreach.",
+              "metric_to_track": "Median time from inquiry to acknowledgment",
+              "severity": "medium",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E007 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            }
+          ],
+          "provider_label": "mock-rules-v1",
+          "mock_generated": true
+        },
+        "critic_reviews": {
+          "reviews": [
+            {
+              "finding_id": "F001",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            },
+            {
+              "finding_id": "F002",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            },
+            {
+              "finding_id": "F003",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            },
+            {
+              "finding_id": "F004",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            }
+          ],
+          "provider_label": "mock-rules-v1",
+          "mock_generated": true
+        },
+        "validated_findings": [
+          {
+            "finding_id": "F001",
+            "category": "Quote request",
+            "issue": "The quote-request flow asks prospects to switch channels or lacks structured intake.",
+            "supporting_evidence_ids": [
+              "E002"
+            ],
+            "recommendation": "Add a concise quote form that collects project type, timing, and preferred contact method.",
+            "metric_to_track": "Qualified quote requests per week",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E002 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          },
+          {
+            "finding_id": "F002",
+            "category": "CRM usage",
+            "issue": "Lead status is stored in a system that does not provide a consistent pipeline view.",
+            "supporting_evidence_ids": [
+              "E004"
+            ],
+            "recommendation": "Pilot a minimal pipeline with stages, owner, next action, and last-contact date.",
+            "metric_to_track": "Percentage of open leads with a documented next action",
+            "severity": "medium",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E004 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          },
+          {
+            "finding_id": "F003",
+            "category": "Response-time process",
+            "issue": "The stated response process may leave high-intent inquiries waiting.",
+            "supporting_evidence_ids": [
+              "E006"
+            ],
+            "recommendation": "Set a measurable response-time target and assign backup coverage for unanswered inquiries.",
+            "metric_to_track": "Median first-response time",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E006 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          },
+          {
+            "finding_id": "F004",
+            "category": "Automation",
+            "issue": "A repetitive lead-handling step is performed manually.",
+            "supporting_evidence_ids": [
+              "E007"
+            ],
+            "recommendation": "Automate only the acknowledgment or task-creation step, retaining human approval for outreach.",
+            "metric_to_track": "Median time from inquiry to acknowledgment",
+            "severity": "medium",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E007 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          }
+        ],
+        "rejected_finding_ids": [],
+        "human_review_status": "Pending review",
+        "runtime_seconds": 0.0010256999994453508,
+        "model_usage": {
+          "input_tokens": 1772,
+          "output_tokens": 1291,
+          "total_tokens": 3063,
+          "calls": 3,
+          "estimated_cost_usd": null,
+          "source": "mock"
+        },
+        "execution_trace": [
+          "input_validated",
+          "evidence_agent",
+          "evidence_validated",
+          "conversion_analyst",
+          "critic_agent",
+          "critic_decisions_applied",
+          "validated_report_built",
+          "human_review_pending"
+        ],
+        "errors": [],
+        "external_actions_performed": false
+      },
+      "baseline_report": {
+        "run_id": "baseline-48efc9a1-0866-487e-89e1-cd7d2ccdaaea",
+        "created_at": "2026-07-17T19:41:59.515008Z",
+        "business_name": "North Ridge Climate Works",
+        "industry": "HVAC company",
+        "provider_mode": "mock-rules-v1",
+        "mock_generated": true,
+        "evidence": {
+          "items": [
+            {
+              "evidence_id": "E001",
+              "source": "website_text",
+              "category": "Trust signal",
+              "exact_quote": "We are licensed and insured for residential heating and cooling work.",
+              "observation": "The supplied website_text explicitly states this trust signal detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E002",
+              "source": "website_text",
+              "category": "Quote request",
+              "exact_quote": "Customers must call for a quote; there is no online estimate form.",
+              "observation": "The supplied website_text explicitly states this quote request detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E003",
+              "source": "website_text",
+              "category": "Call-to-action",
+              "exact_quote": "Contact us for help.",
+              "observation": "The supplied website_text explicitly states this call-to-action detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E004",
+              "source": "crm_notes",
+              "category": "CRM usage",
+              "exact_quote": "Lead records are stored in a spreadsheet with no consistent pipeline stage.",
+              "observation": "The supplied crm_notes explicitly states this crm usage detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E005",
+              "source": "crm_notes",
+              "category": "Quote request",
+              "exact_quote": "The company does not track which quotes receive follow-up.",
+              "observation": "The supplied crm_notes explicitly states this quote request detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E006",
+              "source": "lead_process_notes",
+              "category": "Response-time process",
+              "exact_quote": "After-hours calls go to voicemail.",
+              "observation": "The supplied lead_process_notes explicitly states this response-time process detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E007",
+              "source": "lead_process_notes",
+              "category": "Automation",
+              "exact_quote": "A dispatcher manually assigns each inquiry.",
+              "observation": "The supplied lead_process_notes explicitly states this automation detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E008",
+              "source": "lead_process_notes",
+              "category": "Response-time process",
+              "exact_quote": "Response time is not measured, and customers sometimes call again for a status update.",
+              "observation": "The supplied lead_process_notes explicitly states this response-time process detail.",
+              "confidence": 0.98
+            }
+          ],
+          "provider_label": "mock-rules-v1",
+          "mock_generated": true
+        },
+        "findings": [
+          {
+            "finding_id": "F001",
+            "category": "Quote request",
+            "issue": "The quote-request flow asks prospects to switch channels or lacks structured intake.",
+            "supporting_evidence_ids": [
+              "E002"
+            ],
+            "recommendation": "Add a concise quote form that collects project type, timing, and preferred contact method.",
+            "metric_to_track": "Qualified quote requests per week",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E002 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          },
+          {
+            "finding_id": "F002",
+            "category": "CRM usage",
+            "issue": "Lead status is stored in a system that does not provide a consistent pipeline view.",
+            "supporting_evidence_ids": [
+              "E004"
+            ],
+            "recommendation": "Pilot a minimal pipeline with stages, owner, next action, and last-contact date.",
+            "metric_to_track": "Percentage of open leads with a documented next action",
+            "severity": "medium",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E004 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          },
+          {
+            "finding_id": "F003",
+            "category": "Response-time process",
+            "issue": "The stated response process may leave high-intent inquiries waiting.",
+            "supporting_evidence_ids": [
+              "E006"
+            ],
+            "recommendation": "Set a measurable response-time target and assign backup coverage for unanswered inquiries.",
+            "metric_to_track": "Median first-response time",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E006 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          },
+          {
+            "finding_id": "F004",
+            "category": "Automation",
+            "issue": "A repetitive lead-handling step is performed manually.",
+            "supporting_evidence_ids": [
+              "E007"
+            ],
+            "recommendation": "Automate only the acknowledgment or task-creation step, retaining human approval for outreach.",
+            "metric_to_track": "Median time from inquiry to acknowledgment",
+            "severity": "medium",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E007 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          }
+        ],
+        "human_review_status": "Pending review",
+        "runtime_seconds": 0.0002663000013853889,
+        "model_usage": {
+          "input_tokens": 168,
+          "output_tokens": 1056,
+          "total_tokens": 1224,
+          "calls": 1,
+          "estimated_cost_usd": null,
+          "source": "mock"
+        },
+        "execution_trace": [
+          "input_validated",
+          "single_agent_baseline",
+          "human_review_pending"
+        ],
+        "errors": [],
+        "external_actions_performed": false
+      },
+      "conclusion": "The measured metrics do not establish a multi-agent advantage for this case; review the full outputs and runtime tradeoff."
+    },
+    {
+      "case_id": "professional_services",
+      "multi_agent_metrics": {
+        "evidence_support_rate": 1.0,
+        "unsupported_claim_count": 0,
+        "expected_issue_recall": 1.0,
+        "duplicate_finding_count": 0,
+        "critic_rejection_count": 0,
+        "critic_revision_count": 0,
+        "final_finding_count": 6,
+        "human_acceptance_score": 1.0,
+        "human_acceptance_source": "simulated",
+        "runtime_seconds": 0.0005555999996431638,
+        "model_usage": {
+          "input_tokens": 1901,
+          "output_tokens": 1588,
+          "total_tokens": 3489,
+          "calls": 3,
+          "estimated_cost_usd": null,
+          "source": "mock"
+        },
+        "estimated_api_cost_usd": null,
+        "actionability_score": 1.0,
+        "causal_overstatement_count": 0
+      },
+      "baseline_metrics": {
+        "evidence_support_rate": 1.0,
+        "unsupported_claim_count": 0,
+        "expected_issue_recall": 1.0,
+        "duplicate_finding_count": 0,
+        "critic_rejection_count": 0,
+        "critic_revision_count": 0,
+        "final_finding_count": 6,
+        "human_acceptance_score": 1.0,
+        "human_acceptance_source": "simulated",
+        "runtime_seconds": 0.00024290000146720558,
+        "model_usage": {
+          "input_tokens": 168,
+          "output_tokens": 1248,
+          "total_tokens": 1416,
+          "calls": 1,
+          "estimated_cost_usd": null,
+          "source": "mock"
+        },
+        "estimated_api_cost_usd": null,
+        "actionability_score": 1.0,
+        "causal_overstatement_count": 0
+      },
+      "multi_agent_report": {
+        "run_id": "multi-73906b6d-99cc-4a78-abd7-6a4ee6de9b29",
+        "created_at": "2026-07-17T19:41:59.516154Z",
+        "business_name": "Maple Row Advisory Studio",
+        "industry": "Professional services",
+        "provider_mode": "mock-rules-v1",
+        "mock_generated": true,
+        "evidence": {
+          "items": [
+            {
+              "evidence_id": "E001",
+              "source": "website_text",
+              "category": "Call-to-action",
+              "exact_quote": "The main call to action says Contact Us but does not explain the consultation process.",
+              "observation": "The supplied website_text explicitly states this call-to-action detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E002",
+              "source": "website_text",
+              "category": "Appointment booking",
+              "exact_quote": "There is no appointment booking option.",
+              "observation": "The supplied website_text explicitly states this appointment booking detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E003",
+              "source": "website_text",
+              "category": "Contact process",
+              "exact_quote": "Prospects may call or email.",
+              "observation": "The supplied website_text explicitly states this contact process detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E004",
+              "source": "crm_notes",
+              "category": "CRM usage",
+              "exact_quote": "The practice uses a CRM, but lead records sometimes have no owner or next action.",
+              "observation": "The supplied crm_notes explicitly states this crm usage detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E005",
+              "source": "lead_process_notes",
+              "category": "Automation",
+              "exact_quote": "An assistant manually forwards inquiries to advisers.",
+              "observation": "The supplied lead_process_notes explicitly states this automation detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E006",
+              "source": "lead_process_notes",
+              "category": "Response-time process",
+              "exact_quote": "There is no response-time target.",
+              "observation": "The supplied lead_process_notes explicitly states this response-time process detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E007",
+              "source": "lead_process_notes",
+              "category": "Follow-up process",
+              "exact_quote": "Follow-up is not tracked when an adviser is unavailable.",
+              "observation": "The supplied lead_process_notes explicitly states this follow-up process detail.",
+              "confidence": 0.98
+            }
+          ],
+          "provider_label": "mock-rules-v1",
+          "mock_generated": true
+        },
+        "analyst_findings": {
+          "findings": [
+            {
+              "finding_id": "F001",
+              "category": "Call-to-action",
+              "issue": "The primary call to action is not specific about the next step or expected outcome.",
+              "supporting_evidence_ids": [
+                "E001"
+              ],
+              "recommendation": "Replace the generic prompt with one task-specific action and state what happens after submission.",
+              "metric_to_track": "Primary CTA click-through rate",
+              "severity": "medium",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E001 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            },
+            {
+              "finding_id": "F002",
+              "category": "Appointment booking",
+              "issue": "The appointment flow requires an offline or staff-mediated step.",
+              "supporting_evidence_ids": [
+                "E002"
+              ],
+              "recommendation": "Test a self-service booking option while retaining the current assisted channel.",
+              "metric_to_track": "Booking completion rate",
+              "severity": "high",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E002 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            },
+            {
+              "finding_id": "F003",
+              "category": "CRM usage",
+              "issue": "Lead status is stored in a system that does not provide a consistent pipeline view.",
+              "supporting_evidence_ids": [
+                "E004"
+              ],
+              "recommendation": "Pilot a minimal pipeline with stages, owner, next action, and last-contact date.",
+              "metric_to_track": "Percentage of open leads with a documented next action",
+              "severity": "medium",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E004 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            },
+            {
+              "finding_id": "F004",
+              "category": "Automation",
+              "issue": "A repetitive lead-handling step is performed manually.",
+              "supporting_evidence_ids": [
+                "E005"
+              ],
+              "recommendation": "Automate only the acknowledgment or task-creation step, retaining human approval for outreach.",
+              "metric_to_track": "Median time from inquiry to acknowledgment",
+              "severity": "medium",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E005 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            },
+            {
+              "finding_id": "F005",
+              "category": "Response-time process",
+              "issue": "The stated response process may leave high-intent inquiries waiting.",
+              "supporting_evidence_ids": [
+                "E006"
+              ],
+              "recommendation": "Set a measurable response-time target and assign backup coverage for unanswered inquiries.",
+              "metric_to_track": "Median first-response time",
+              "severity": "high",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E006 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            },
+            {
+              "finding_id": "F006",
+              "category": "Follow-up process",
+              "issue": "Follow-up is inconsistent or not tracked as a repeatable process.",
+              "supporting_evidence_ids": [
+                "E007"
+              ],
+              "recommendation": "Define a documented follow-up cadence with an owner, due date, and outcome status.",
+              "metric_to_track": "Percentage of new leads followed up within the target window",
+              "severity": "high",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E007 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            }
+          ],
+          "provider_label": "mock-rules-v1",
+          "mock_generated": true
+        },
+        "critic_reviews": {
+          "reviews": [
+            {
+              "finding_id": "F001",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            },
+            {
+              "finding_id": "F002",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            },
+            {
+              "finding_id": "F003",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            },
+            {
+              "finding_id": "F004",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            },
+            {
+              "finding_id": "F005",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            },
+            {
+              "finding_id": "F006",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            }
+          ],
+          "provider_label": "mock-rules-v1",
+          "mock_generated": true
+        },
+        "validated_findings": [
+          {
+            "finding_id": "F001",
+            "category": "Call-to-action",
+            "issue": "The primary call to action is not specific about the next step or expected outcome.",
+            "supporting_evidence_ids": [
+              "E001"
+            ],
+            "recommendation": "Replace the generic prompt with one task-specific action and state what happens after submission.",
+            "metric_to_track": "Primary CTA click-through rate",
+            "severity": "medium",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E001 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          },
+          {
+            "finding_id": "F002",
+            "category": "Appointment booking",
+            "issue": "The appointment flow requires an offline or staff-mediated step.",
+            "supporting_evidence_ids": [
+              "E002"
+            ],
+            "recommendation": "Test a self-service booking option while retaining the current assisted channel.",
+            "metric_to_track": "Booking completion rate",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E002 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          },
+          {
+            "finding_id": "F003",
+            "category": "CRM usage",
+            "issue": "Lead status is stored in a system that does not provide a consistent pipeline view.",
+            "supporting_evidence_ids": [
+              "E004"
+            ],
+            "recommendation": "Pilot a minimal pipeline with stages, owner, next action, and last-contact date.",
+            "metric_to_track": "Percentage of open leads with a documented next action",
+            "severity": "medium",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E004 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          },
+          {
+            "finding_id": "F004",
+            "category": "Automation",
+            "issue": "A repetitive lead-handling step is performed manually.",
+            "supporting_evidence_ids": [
+              "E005"
+            ],
+            "recommendation": "Automate only the acknowledgment or task-creation step, retaining human approval for outreach.",
+            "metric_to_track": "Median time from inquiry to acknowledgment",
+            "severity": "medium",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E005 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          },
+          {
+            "finding_id": "F005",
+            "category": "Response-time process",
+            "issue": "The stated response process may leave high-intent inquiries waiting.",
+            "supporting_evidence_ids": [
+              "E006"
+            ],
+            "recommendation": "Set a measurable response-time target and assign backup coverage for unanswered inquiries.",
+            "metric_to_track": "Median first-response time",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E006 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          },
+          {
+            "finding_id": "F006",
+            "category": "Follow-up process",
+            "issue": "Follow-up is inconsistent or not tracked as a repeatable process.",
+            "supporting_evidence_ids": [
+              "E007"
+            ],
+            "recommendation": "Define a documented follow-up cadence with an owner, due date, and outcome status.",
+            "metric_to_track": "Percentage of new leads followed up within the target window",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E007 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          }
+        ],
+        "rejected_finding_ids": [],
+        "human_review_status": "Pending review",
+        "runtime_seconds": 0.0005555999996431638,
+        "model_usage": {
+          "input_tokens": 1901,
+          "output_tokens": 1588,
+          "total_tokens": 3489,
+          "calls": 3,
+          "estimated_cost_usd": null,
+          "source": "mock"
+        },
+        "execution_trace": [
+          "input_validated",
+          "evidence_agent",
+          "evidence_validated",
+          "conversion_analyst",
+          "critic_agent",
+          "critic_decisions_applied",
+          "validated_report_built",
+          "human_review_pending"
+        ],
+        "errors": [],
+        "external_actions_performed": false
+      },
+      "baseline_report": {
+        "run_id": "baseline-c36c36ec-b40e-4191-bbcb-c1c17db1b930",
+        "created_at": "2026-07-17T19:41:59.516421Z",
+        "business_name": "Maple Row Advisory Studio",
+        "industry": "Professional services",
+        "provider_mode": "mock-rules-v1",
+        "mock_generated": true,
+        "evidence": {
+          "items": [
+            {
+              "evidence_id": "E001",
+              "source": "website_text",
+              "category": "Call-to-action",
+              "exact_quote": "The main call to action says Contact Us but does not explain the consultation process.",
+              "observation": "The supplied website_text explicitly states this call-to-action detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E002",
+              "source": "website_text",
+              "category": "Appointment booking",
+              "exact_quote": "There is no appointment booking option.",
+              "observation": "The supplied website_text explicitly states this appointment booking detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E003",
+              "source": "website_text",
+              "category": "Contact process",
+              "exact_quote": "Prospects may call or email.",
+              "observation": "The supplied website_text explicitly states this contact process detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E004",
+              "source": "crm_notes",
+              "category": "CRM usage",
+              "exact_quote": "The practice uses a CRM, but lead records sometimes have no owner or next action.",
+              "observation": "The supplied crm_notes explicitly states this crm usage detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E005",
+              "source": "lead_process_notes",
+              "category": "Automation",
+              "exact_quote": "An assistant manually forwards inquiries to advisers.",
+              "observation": "The supplied lead_process_notes explicitly states this automation detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E006",
+              "source": "lead_process_notes",
+              "category": "Response-time process",
+              "exact_quote": "There is no response-time target.",
+              "observation": "The supplied lead_process_notes explicitly states this response-time process detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E007",
+              "source": "lead_process_notes",
+              "category": "Follow-up process",
+              "exact_quote": "Follow-up is not tracked when an adviser is unavailable.",
+              "observation": "The supplied lead_process_notes explicitly states this follow-up process detail.",
+              "confidence": 0.98
+            }
+          ],
+          "provider_label": "mock-rules-v1",
+          "mock_generated": true
+        },
+        "findings": [
+          {
+            "finding_id": "F001",
+            "category": "Call-to-action",
+            "issue": "The primary call to action is not specific about the next step or expected outcome.",
+            "supporting_evidence_ids": [
+              "E001"
+            ],
+            "recommendation": "Replace the generic prompt with one task-specific action and state what happens after submission.",
+            "metric_to_track": "Primary CTA click-through rate",
+            "severity": "medium",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E001 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          },
+          {
+            "finding_id": "F002",
+            "category": "Appointment booking",
+            "issue": "The appointment flow requires an offline or staff-mediated step.",
+            "supporting_evidence_ids": [
+              "E002"
+            ],
+            "recommendation": "Test a self-service booking option while retaining the current assisted channel.",
+            "metric_to_track": "Booking completion rate",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E002 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          },
+          {
+            "finding_id": "F003",
+            "category": "CRM usage",
+            "issue": "Lead status is stored in a system that does not provide a consistent pipeline view.",
+            "supporting_evidence_ids": [
+              "E004"
+            ],
+            "recommendation": "Pilot a minimal pipeline with stages, owner, next action, and last-contact date.",
+            "metric_to_track": "Percentage of open leads with a documented next action",
+            "severity": "medium",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E004 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          },
+          {
+            "finding_id": "F004",
+            "category": "Automation",
+            "issue": "A repetitive lead-handling step is performed manually.",
+            "supporting_evidence_ids": [
+              "E005"
+            ],
+            "recommendation": "Automate only the acknowledgment or task-creation step, retaining human approval for outreach.",
+            "metric_to_track": "Median time from inquiry to acknowledgment",
+            "severity": "medium",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E005 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          },
+          {
+            "finding_id": "F005",
+            "category": "Response-time process",
+            "issue": "The stated response process may leave high-intent inquiries waiting.",
+            "supporting_evidence_ids": [
+              "E006"
+            ],
+            "recommendation": "Set a measurable response-time target and assign backup coverage for unanswered inquiries.",
+            "metric_to_track": "Median first-response time",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E006 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          },
+          {
+            "finding_id": "F006",
+            "category": "Follow-up process",
+            "issue": "Follow-up is inconsistent or not tracked as a repeatable process.",
+            "supporting_evidence_ids": [
+              "E007"
+            ],
+            "recommendation": "Define a documented follow-up cadence with an owner, due date, and outcome status.",
+            "metric_to_track": "Percentage of new leads followed up within the target window",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E007 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          }
+        ],
+        "human_review_status": "Pending review",
+        "runtime_seconds": 0.00024290000146720558,
+        "model_usage": {
+          "input_tokens": 168,
+          "output_tokens": 1248,
+          "total_tokens": 1416,
+          "calls": 1,
+          "estimated_cost_usd": null,
+          "source": "mock"
+        },
+        "execution_trace": [
+          "input_validated",
+          "single_agent_baseline",
+          "human_review_pending"
+        ],
+        "errors": [],
+        "external_actions_performed": false
+      },
+      "conclusion": "The measured metrics do not establish a multi-agent advantage for this case; review the full outputs and runtime tradeoff."
+    },
+    {
+      "case_id": "restaurant",
+      "multi_agent_metrics": {
+        "evidence_support_rate": 1.0,
+        "unsupported_claim_count": 0,
+        "expected_issue_recall": 0.5,
+        "duplicate_finding_count": 0,
+        "critic_rejection_count": 0,
+        "critic_revision_count": 0,
+        "final_finding_count": 3,
+        "human_acceptance_score": 1.0,
+        "human_acceptance_source": "simulated",
+        "runtime_seconds": 0.0004081999977643136,
+        "model_usage": {
+          "input_tokens": 1751,
+          "output_tokens": 1164,
+          "total_tokens": 2915,
+          "calls": 3,
+          "estimated_cost_usd": null,
+          "source": "mock"
+        },
+        "estimated_api_cost_usd": null,
+        "actionability_score": 1.0,
+        "causal_overstatement_count": 0
+      },
+      "baseline_metrics": {
+        "evidence_support_rate": 1.0,
+        "unsupported_claim_count": 0,
+        "expected_issue_recall": 0.5,
+        "duplicate_finding_count": 0,
+        "critic_rejection_count": 0,
+        "critic_revision_count": 0,
+        "final_finding_count": 3,
+        "human_acceptance_score": 1.0,
+        "human_acceptance_source": "simulated",
+        "runtime_seconds": 0.00021879999985685572,
+        "model_usage": {
+          "input_tokens": 162,
+          "output_tokens": 980,
+          "total_tokens": 1142,
+          "calls": 1,
+          "estimated_cost_usd": null,
+          "source": "mock"
+        },
+        "estimated_api_cost_usd": null,
+        "actionability_score": 1.0,
+        "causal_overstatement_count": 0
+      },
+      "multi_agent_report": {
+        "run_id": "multi-82ad3133-d12a-4733-bc0f-3f7cdee0b4ac",
+        "created_at": "2026-07-17T19:41:59.517622Z",
+        "business_name": "Cedar Table Test Kitchen",
+        "industry": "Restaurant",
+        "provider_mode": "mock-rules-v1",
+        "mock_generated": true,
+        "evidence": {
+          "items": [
+            {
+              "evidence_id": "E001",
+              "source": "website_text",
+              "category": "Appointment booking",
+              "exact_quote": "Online booking is not available.",
+              "observation": "The supplied website_text explicitly states this appointment booking detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E002",
+              "source": "website_text",
+              "category": "Response-time process",
+              "exact_quote": "Reserve a table by calling us during service hours.",
+              "observation": "The supplied website_text explicitly states this response-time process detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E003",
+              "source": "website_text",
+              "category": "Trust signal",
+              "exact_quote": "Reviews from diners are displayed beside the menu.",
+              "observation": "The supplied website_text explicitly states this trust signal detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E004",
+              "source": "website_text",
+              "category": "Call-to-action",
+              "exact_quote": "Contact us to learn more about private events.",
+              "observation": "The supplied website_text explicitly states this call-to-action detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E005",
+              "source": "crm_notes",
+              "category": "Appointment booking",
+              "exact_quote": "Reservations are written in a shared spreadsheet.",
+              "observation": "The supplied crm_notes explicitly states this appointment booking detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E006",
+              "source": "crm_notes",
+              "category": "Follow-up process",
+              "exact_quote": "Follow-up is not tracked after a private-event inquiry.",
+              "observation": "The supplied crm_notes explicitly states this follow-up process detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E007",
+              "source": "lead_process_notes",
+              "category": "Response-time process",
+              "exact_quote": "Missed calls go to voicemail.",
+              "observation": "The supplied lead_process_notes explicitly states this response-time process detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E008",
+              "source": "lead_process_notes",
+              "category": "Appointment booking",
+              "exact_quote": "Staff sometimes return reservation calls within 48 hours.",
+              "observation": "The supplied lead_process_notes explicitly states this appointment booking detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E009",
+              "source": "lead_process_notes",
+              "category": "Appointment booking",
+              "exact_quote": "No confirmation message is sent after a phone reservation.",
+              "observation": "The supplied lead_process_notes explicitly states this appointment booking detail.",
+              "confidence": 0.98
+            }
+          ],
+          "provider_label": "mock-rules-v1",
+          "mock_generated": true
+        },
+        "analyst_findings": {
+          "findings": [
+            {
+              "finding_id": "F001",
+              "category": "Appointment booking",
+              "issue": "The appointment flow requires an offline or staff-mediated step.",
+              "supporting_evidence_ids": [
+                "E001"
+              ],
+              "recommendation": "Test a self-service booking option while retaining the current assisted channel.",
+              "metric_to_track": "Booking completion rate",
+              "severity": "high",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E001 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            },
+            {
+              "finding_id": "F002",
+              "category": "Follow-up process",
+              "issue": "Follow-up is inconsistent or not tracked as a repeatable process.",
+              "supporting_evidence_ids": [
+                "E006"
+              ],
+              "recommendation": "Define a documented follow-up cadence with an owner, due date, and outcome status.",
+              "metric_to_track": "Percentage of new leads followed up within the target window",
+              "severity": "high",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E006 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            },
+            {
+              "finding_id": "F003",
+              "category": "Response-time process",
+              "issue": "The stated response process may leave high-intent inquiries waiting.",
+              "supporting_evidence_ids": [
+                "E007"
+              ],
+              "recommendation": "Set a measurable response-time target and assign backup coverage for unanswered inquiries.",
+              "metric_to_track": "Median first-response time",
+              "severity": "high",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E007 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            }
+          ],
+          "provider_label": "mock-rules-v1",
+          "mock_generated": true
+        },
+        "critic_reviews": {
+          "reviews": [
+            {
+              "finding_id": "F001",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            },
+            {
+              "finding_id": "F002",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            },
+            {
+              "finding_id": "F003",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            }
+          ],
+          "provider_label": "mock-rules-v1",
+          "mock_generated": true
+        },
+        "validated_findings": [
+          {
+            "finding_id": "F001",
+            "category": "Appointment booking",
+            "issue": "The appointment flow requires an offline or staff-mediated step.",
+            "supporting_evidence_ids": [
+              "E001"
+            ],
+            "recommendation": "Test a self-service booking option while retaining the current assisted channel.",
+            "metric_to_track": "Booking completion rate",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E001 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          },
+          {
+            "finding_id": "F002",
+            "category": "Follow-up process",
+            "issue": "Follow-up is inconsistent or not tracked as a repeatable process.",
+            "supporting_evidence_ids": [
+              "E006"
+            ],
+            "recommendation": "Define a documented follow-up cadence with an owner, due date, and outcome status.",
+            "metric_to_track": "Percentage of new leads followed up within the target window",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E006 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          },
+          {
+            "finding_id": "F003",
+            "category": "Response-time process",
+            "issue": "The stated response process may leave high-intent inquiries waiting.",
+            "supporting_evidence_ids": [
+              "E007"
+            ],
+            "recommendation": "Set a measurable response-time target and assign backup coverage for unanswered inquiries.",
+            "metric_to_track": "Median first-response time",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E007 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          }
+        ],
+        "rejected_finding_ids": [],
+        "human_review_status": "Pending review",
+        "runtime_seconds": 0.0004081999977643136,
+        "model_usage": {
+          "input_tokens": 1751,
+          "output_tokens": 1164,
+          "total_tokens": 2915,
+          "calls": 3,
+          "estimated_cost_usd": null,
+          "source": "mock"
+        },
+        "execution_trace": [
+          "input_validated",
+          "evidence_agent",
+          "evidence_validated",
+          "conversion_analyst",
+          "critic_agent",
+          "critic_decisions_applied",
+          "validated_report_built",
+          "human_review_pending"
+        ],
+        "errors": [],
+        "external_actions_performed": false
+      },
+      "baseline_report": {
+        "run_id": "baseline-024f4848-3135-44fc-a25c-837b62ace83b",
+        "created_at": "2026-07-17T19:41:59.517859Z",
+        "business_name": "Cedar Table Test Kitchen",
+        "industry": "Restaurant",
+        "provider_mode": "mock-rules-v1",
+        "mock_generated": true,
+        "evidence": {
+          "items": [
+            {
+              "evidence_id": "E001",
+              "source": "website_text",
+              "category": "Appointment booking",
+              "exact_quote": "Online booking is not available.",
+              "observation": "The supplied website_text explicitly states this appointment booking detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E002",
+              "source": "website_text",
+              "category": "Response-time process",
+              "exact_quote": "Reserve a table by calling us during service hours.",
+              "observation": "The supplied website_text explicitly states this response-time process detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E003",
+              "source": "website_text",
+              "category": "Trust signal",
+              "exact_quote": "Reviews from diners are displayed beside the menu.",
+              "observation": "The supplied website_text explicitly states this trust signal detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E004",
+              "source": "website_text",
+              "category": "Call-to-action",
+              "exact_quote": "Contact us to learn more about private events.",
+              "observation": "The supplied website_text explicitly states this call-to-action detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E005",
+              "source": "crm_notes",
+              "category": "Appointment booking",
+              "exact_quote": "Reservations are written in a shared spreadsheet.",
+              "observation": "The supplied crm_notes explicitly states this appointment booking detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E006",
+              "source": "crm_notes",
+              "category": "Follow-up process",
+              "exact_quote": "Follow-up is not tracked after a private-event inquiry.",
+              "observation": "The supplied crm_notes explicitly states this follow-up process detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E007",
+              "source": "lead_process_notes",
+              "category": "Response-time process",
+              "exact_quote": "Missed calls go to voicemail.",
+              "observation": "The supplied lead_process_notes explicitly states this response-time process detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E008",
+              "source": "lead_process_notes",
+              "category": "Appointment booking",
+              "exact_quote": "Staff sometimes return reservation calls within 48 hours.",
+              "observation": "The supplied lead_process_notes explicitly states this appointment booking detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E009",
+              "source": "lead_process_notes",
+              "category": "Appointment booking",
+              "exact_quote": "No confirmation message is sent after a phone reservation.",
+              "observation": "The supplied lead_process_notes explicitly states this appointment booking detail.",
+              "confidence": 0.98
+            }
+          ],
+          "provider_label": "mock-rules-v1",
+          "mock_generated": true
+        },
+        "findings": [
+          {
+            "finding_id": "F001",
+            "category": "Appointment booking",
+            "issue": "The appointment flow requires an offline or staff-mediated step.",
+            "supporting_evidence_ids": [
+              "E001"
+            ],
+            "recommendation": "Test a self-service booking option while retaining the current assisted channel.",
+            "metric_to_track": "Booking completion rate",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E001 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          },
+          {
+            "finding_id": "F002",
+            "category": "Follow-up process",
+            "issue": "Follow-up is inconsistent or not tracked as a repeatable process.",
+            "supporting_evidence_ids": [
+              "E006"
+            ],
+            "recommendation": "Define a documented follow-up cadence with an owner, due date, and outcome status.",
+            "metric_to_track": "Percentage of new leads followed up within the target window",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E006 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          },
+          {
+            "finding_id": "F003",
+            "category": "Response-time process",
+            "issue": "The stated response process may leave high-intent inquiries waiting.",
+            "supporting_evidence_ids": [
+              "E007"
+            ],
+            "recommendation": "Set a measurable response-time target and assign backup coverage for unanswered inquiries.",
+            "metric_to_track": "Median first-response time",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E007 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          }
+        ],
+        "human_review_status": "Pending review",
+        "runtime_seconds": 0.00021879999985685572,
+        "model_usage": {
+          "input_tokens": 162,
+          "output_tokens": 980,
+          "total_tokens": 1142,
+          "calls": 1,
+          "estimated_cost_usd": null,
+          "source": "mock"
+        },
+        "execution_trace": [
+          "input_validated",
+          "single_agent_baseline",
+          "human_review_pending"
+        ],
+        "errors": [],
+        "external_actions_performed": false
+      },
+      "conclusion": "The measured metrics do not establish a multi-agent advantage for this case; review the full outputs and runtime tradeoff."
+    },
+    {
+      "case_id": "retail_business",
+      "multi_agent_metrics": {
+        "evidence_support_rate": 1.0,
+        "unsupported_claim_count": 0,
+        "expected_issue_recall": 0.75,
+        "duplicate_finding_count": 0,
+        "critic_rejection_count": 0,
+        "critic_revision_count": 0,
+        "final_finding_count": 6,
+        "human_acceptance_score": 1.0,
+        "human_acceptance_source": "simulated",
+        "runtime_seconds": 0.0005371000006562099,
+        "model_usage": {
+          "input_tokens": 2065,
+          "output_tokens": 1674,
+          "total_tokens": 3739,
+          "calls": 3,
+          "estimated_cost_usd": null,
+          "source": "mock"
+        },
+        "estimated_api_cost_usd": null,
+        "actionability_score": 1.0,
+        "causal_overstatement_count": 0
+      },
+      "baseline_metrics": {
+        "evidence_support_rate": 1.0,
+        "unsupported_claim_count": 0,
+        "expected_issue_recall": 0.75,
+        "duplicate_finding_count": 0,
+        "critic_rejection_count": 0,
+        "critic_revision_count": 0,
+        "final_finding_count": 6,
+        "human_acceptance_score": 1.0,
+        "human_acceptance_source": "simulated",
+        "runtime_seconds": 0.00026340000113123097,
+        "model_usage": {
+          "input_tokens": 175,
+          "output_tokens": 1334,
+          "total_tokens": 1509,
+          "calls": 1,
+          "estimated_cost_usd": null,
+          "source": "mock"
+        },
+        "estimated_api_cost_usd": null,
+        "actionability_score": 1.0,
+        "causal_overstatement_count": 0
+      },
+      "multi_agent_report": {
+        "run_id": "multi-0ed156e4-69d6-45c0-aec1-e6a151c932a7",
+        "created_at": "2026-07-17T19:41:59.518812Z",
+        "business_name": "Pine & Parcel Retail Lab",
+        "industry": "Local retail",
+        "provider_mode": "mock-rules-v1",
+        "mock_generated": true,
+        "evidence": {
+          "items": [
+            {
+              "evidence_id": "E001",
+              "source": "website_text",
+              "category": "Customer communication",
+              "exact_quote": "Customers can only call to ask whether an item is in stock.",
+              "observation": "The supplied website_text explicitly states this customer communication detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E002",
+              "source": "website_text",
+              "category": "Mobile usability indicator",
+              "exact_quote": "The mobile contact form is not usable on smaller screens.",
+              "observation": "The supplied website_text explicitly states this mobile usability indicator detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E003",
+              "source": "website_text",
+              "category": "Call-to-action",
+              "exact_quote": "The main button says Learn More.",
+              "observation": "The supplied website_text explicitly states this call-to-action detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E004",
+              "source": "crm_notes",
+              "category": "CRM usage",
+              "exact_quote": "The store does not use a CRM.",
+              "observation": "The supplied crm_notes explicitly states this crm usage detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E005",
+              "source": "crm_notes",
+              "category": "CRM usage",
+              "exact_quote": "Special-order inquiries are kept in a shared spreadsheet, and open requests are not assigned to an owner.",
+              "observation": "The supplied crm_notes explicitly states this crm usage detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E006",
+              "source": "lead_process_notes",
+              "category": "Automation",
+              "exact_quote": "Staff manually write down callback requests.",
+              "observation": "The supplied lead_process_notes explicitly states this automation detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E007",
+              "source": "lead_process_notes",
+              "category": "Follow-up process",
+              "exact_quote": "No confirmation message is sent, and follow-up is not tracked.",
+              "observation": "The supplied lead_process_notes explicitly states this follow-up process detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E008",
+              "source": "lead_process_notes",
+              "category": "Contact process",
+              "exact_quote": "The manager thinks some callers may give up, but this has not been measured.",
+              "observation": "The supplied lead_process_notes explicitly states this contact process detail.",
+              "confidence": 0.98
+            }
+          ],
+          "provider_label": "mock-rules-v1",
+          "mock_generated": true
+        },
+        "analyst_findings": {
+          "findings": [
+            {
+              "finding_id": "F001",
+              "category": "Customer communication",
+              "issue": "Prospects do not consistently receive a confirmation or next-step update.",
+              "supporting_evidence_ids": [
+                "E001"
+              ],
+              "recommendation": "Send a consent-aware acknowledgment that confirms receipt and sets a response expectation.",
+              "metric_to_track": "Percentage of inquiries receiving an acknowledgment",
+              "severity": "medium",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E001 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            },
+            {
+              "finding_id": "F002",
+              "category": "Mobile usability indicator",
+              "issue": "The supplied text indicates a possible mobile usability barrier.",
+              "supporting_evidence_ids": [
+                "E002"
+              ],
+              "recommendation": "Run a device-based usability check and simplify the affected interaction if confirmed.",
+              "metric_to_track": "Mobile inquiry completion rate",
+              "severity": "medium",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E002 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            },
+            {
+              "finding_id": "F003",
+              "category": "CRM usage",
+              "issue": "Lead status is stored in a system that does not provide a consistent pipeline view.",
+              "supporting_evidence_ids": [
+                "E004"
+              ],
+              "recommendation": "Pilot a minimal pipeline with stages, owner, next action, and last-contact date.",
+              "metric_to_track": "Percentage of open leads with a documented next action",
+              "severity": "medium",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E004 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            },
+            {
+              "finding_id": "F004",
+              "category": "Automation",
+              "issue": "A repetitive lead-handling step is performed manually.",
+              "supporting_evidence_ids": [
+                "E006"
+              ],
+              "recommendation": "Automate only the acknowledgment or task-creation step, retaining human approval for outreach.",
+              "metric_to_track": "Median time from inquiry to acknowledgment",
+              "severity": "medium",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E006 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            },
+            {
+              "finding_id": "F005",
+              "category": "Follow-up process",
+              "issue": "Follow-up is inconsistent or not tracked as a repeatable process.",
+              "supporting_evidence_ids": [
+                "E007"
+              ],
+              "recommendation": "Define a documented follow-up cadence with an owner, due date, and outcome status.",
+              "metric_to_track": "Percentage of new leads followed up within the target window",
+              "severity": "high",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E007 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            },
+            {
+              "finding_id": "F006",
+              "category": "Contact process",
+              "issue": "The contact process depends on a limited channel or leaves the next step unclear.",
+              "supporting_evidence_ids": [
+                "E008"
+              ],
+              "recommendation": "Offer a short, clearly labeled inquiry path and explain the expected response window.",
+              "metric_to_track": "Completed inquiries divided by contact-page visits",
+              "severity": "high",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E008 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            }
+          ],
+          "provider_label": "mock-rules-v1",
+          "mock_generated": true
+        },
+        "critic_reviews": {
+          "reviews": [
+            {
+              "finding_id": "F001",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            },
+            {
+              "finding_id": "F002",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            },
+            {
+              "finding_id": "F003",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            },
+            {
+              "finding_id": "F004",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            },
+            {
+              "finding_id": "F005",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            },
+            {
+              "finding_id": "F006",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            }
+          ],
+          "provider_label": "mock-rules-v1",
+          "mock_generated": true
+        },
+        "validated_findings": [
+          {
+            "finding_id": "F001",
+            "category": "Customer communication",
+            "issue": "Prospects do not consistently receive a confirmation or next-step update.",
+            "supporting_evidence_ids": [
+              "E001"
+            ],
+            "recommendation": "Send a consent-aware acknowledgment that confirms receipt and sets a response expectation.",
+            "metric_to_track": "Percentage of inquiries receiving an acknowledgment",
+            "severity": "medium",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E001 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          },
+          {
+            "finding_id": "F002",
+            "category": "Mobile usability indicator",
+            "issue": "The supplied text indicates a possible mobile usability barrier.",
+            "supporting_evidence_ids": [
+              "E002"
+            ],
+            "recommendation": "Run a device-based usability check and simplify the affected interaction if confirmed.",
+            "metric_to_track": "Mobile inquiry completion rate",
+            "severity": "medium",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E002 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          },
+          {
+            "finding_id": "F003",
+            "category": "CRM usage",
+            "issue": "Lead status is stored in a system that does not provide a consistent pipeline view.",
+            "supporting_evidence_ids": [
+              "E004"
+            ],
+            "recommendation": "Pilot a minimal pipeline with stages, owner, next action, and last-contact date.",
+            "metric_to_track": "Percentage of open leads with a documented next action",
+            "severity": "medium",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E004 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          },
+          {
+            "finding_id": "F004",
+            "category": "Automation",
+            "issue": "A repetitive lead-handling step is performed manually.",
+            "supporting_evidence_ids": [
+              "E006"
+            ],
+            "recommendation": "Automate only the acknowledgment or task-creation step, retaining human approval for outreach.",
+            "metric_to_track": "Median time from inquiry to acknowledgment",
+            "severity": "medium",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E006 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          },
+          {
+            "finding_id": "F005",
+            "category": "Follow-up process",
+            "issue": "Follow-up is inconsistent or not tracked as a repeatable process.",
+            "supporting_evidence_ids": [
+              "E007"
+            ],
+            "recommendation": "Define a documented follow-up cadence with an owner, due date, and outcome status.",
+            "metric_to_track": "Percentage of new leads followed up within the target window",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E007 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          },
+          {
+            "finding_id": "F006",
+            "category": "Contact process",
+            "issue": "The contact process depends on a limited channel or leaves the next step unclear.",
+            "supporting_evidence_ids": [
+              "E008"
+            ],
+            "recommendation": "Offer a short, clearly labeled inquiry path and explain the expected response window.",
+            "metric_to_track": "Completed inquiries divided by contact-page visits",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E008 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          }
+        ],
+        "rejected_finding_ids": [],
+        "human_review_status": "Pending review",
+        "runtime_seconds": 0.0005371000006562099,
+        "model_usage": {
+          "input_tokens": 2065,
+          "output_tokens": 1674,
+          "total_tokens": 3739,
+          "calls": 3,
+          "estimated_cost_usd": null,
+          "source": "mock"
+        },
+        "execution_trace": [
+          "input_validated",
+          "evidence_agent",
+          "evidence_validated",
+          "conversion_analyst",
+          "critic_agent",
+          "critic_decisions_applied",
+          "validated_report_built",
+          "human_review_pending"
+        ],
+        "errors": [],
+        "external_actions_performed": false
+      },
+      "baseline_report": {
+        "run_id": "baseline-f2a88160-1977-4076-a14a-3d8d7ec7f385",
+        "created_at": "2026-07-17T19:41:59.519094Z",
+        "business_name": "Pine & Parcel Retail Lab",
+        "industry": "Local retail",
+        "provider_mode": "mock-rules-v1",
+        "mock_generated": true,
+        "evidence": {
+          "items": [
+            {
+              "evidence_id": "E001",
+              "source": "website_text",
+              "category": "Customer communication",
+              "exact_quote": "Customers can only call to ask whether an item is in stock.",
+              "observation": "The supplied website_text explicitly states this customer communication detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E002",
+              "source": "website_text",
+              "category": "Mobile usability indicator",
+              "exact_quote": "The mobile contact form is not usable on smaller screens.",
+              "observation": "The supplied website_text explicitly states this mobile usability indicator detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E003",
+              "source": "website_text",
+              "category": "Call-to-action",
+              "exact_quote": "The main button says Learn More.",
+              "observation": "The supplied website_text explicitly states this call-to-action detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E004",
+              "source": "crm_notes",
+              "category": "CRM usage",
+              "exact_quote": "The store does not use a CRM.",
+              "observation": "The supplied crm_notes explicitly states this crm usage detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E005",
+              "source": "crm_notes",
+              "category": "CRM usage",
+              "exact_quote": "Special-order inquiries are kept in a shared spreadsheet, and open requests are not assigned to an owner.",
+              "observation": "The supplied crm_notes explicitly states this crm usage detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E006",
+              "source": "lead_process_notes",
+              "category": "Automation",
+              "exact_quote": "Staff manually write down callback requests.",
+              "observation": "The supplied lead_process_notes explicitly states this automation detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E007",
+              "source": "lead_process_notes",
+              "category": "Follow-up process",
+              "exact_quote": "No confirmation message is sent, and follow-up is not tracked.",
+              "observation": "The supplied lead_process_notes explicitly states this follow-up process detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E008",
+              "source": "lead_process_notes",
+              "category": "Contact process",
+              "exact_quote": "The manager thinks some callers may give up, but this has not been measured.",
+              "observation": "The supplied lead_process_notes explicitly states this contact process detail.",
+              "confidence": 0.98
+            }
+          ],
+          "provider_label": "mock-rules-v1",
+          "mock_generated": true
+        },
+        "findings": [
+          {
+            "finding_id": "F001",
+            "category": "Customer communication",
+            "issue": "Prospects do not consistently receive a confirmation or next-step update.",
+            "supporting_evidence_ids": [
+              "E001"
+            ],
+            "recommendation": "Send a consent-aware acknowledgment that confirms receipt and sets a response expectation.",
+            "metric_to_track": "Percentage of inquiries receiving an acknowledgment",
+            "severity": "medium",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E001 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          },
+          {
+            "finding_id": "F002",
+            "category": "Mobile usability indicator",
+            "issue": "The supplied text indicates a possible mobile usability barrier.",
+            "supporting_evidence_ids": [
+              "E002"
+            ],
+            "recommendation": "Run a device-based usability check and simplify the affected interaction if confirmed.",
+            "metric_to_track": "Mobile inquiry completion rate",
+            "severity": "medium",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E002 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          },
+          {
+            "finding_id": "F003",
+            "category": "CRM usage",
+            "issue": "Lead status is stored in a system that does not provide a consistent pipeline view.",
+            "supporting_evidence_ids": [
+              "E004"
+            ],
+            "recommendation": "Pilot a minimal pipeline with stages, owner, next action, and last-contact date.",
+            "metric_to_track": "Percentage of open leads with a documented next action",
+            "severity": "medium",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E004 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          },
+          {
+            "finding_id": "F004",
+            "category": "Automation",
+            "issue": "A repetitive lead-handling step is performed manually.",
+            "supporting_evidence_ids": [
+              "E006"
+            ],
+            "recommendation": "Automate only the acknowledgment or task-creation step, retaining human approval for outreach.",
+            "metric_to_track": "Median time from inquiry to acknowledgment",
+            "severity": "medium",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E006 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          },
+          {
+            "finding_id": "F005",
+            "category": "Follow-up process",
+            "issue": "Follow-up is inconsistent or not tracked as a repeatable process.",
+            "supporting_evidence_ids": [
+              "E007"
+            ],
+            "recommendation": "Define a documented follow-up cadence with an owner, due date, and outcome status.",
+            "metric_to_track": "Percentage of new leads followed up within the target window",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E007 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          },
+          {
+            "finding_id": "F006",
+            "category": "Contact process",
+            "issue": "The contact process depends on a limited channel or leaves the next step unclear.",
+            "supporting_evidence_ids": [
+              "E008"
+            ],
+            "recommendation": "Offer a short, clearly labeled inquiry path and explain the expected response window.",
+            "metric_to_track": "Completed inquiries divided by contact-page visits",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E008 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          }
+        ],
+        "human_review_status": "Pending review",
+        "runtime_seconds": 0.00026340000113123097,
+        "model_usage": {
+          "input_tokens": 175,
+          "output_tokens": 1334,
+          "total_tokens": 1509,
+          "calls": 1,
+          "estimated_cost_usd": null,
+          "source": "mock"
+        },
+        "execution_trace": [
+          "input_validated",
+          "single_agent_baseline",
+          "human_review_pending"
+        ],
+        "errors": [],
+        "external_actions_performed": false
+      },
+      "conclusion": "The measured metrics do not establish a multi-agent advantage for this case; review the full outputs and runtime tradeoff."
+    },
+    {
+      "case_id": "upholstery_business",
+      "multi_agent_metrics": {
+        "evidence_support_rate": 1.0,
+        "unsupported_claim_count": 0,
+        "expected_issue_recall": 0.75,
+        "duplicate_finding_count": 0,
+        "critic_rejection_count": 0,
+        "critic_revision_count": 0,
+        "final_finding_count": 5,
+        "human_acceptance_score": 1.0,
+        "human_acceptance_source": "simulated",
+        "runtime_seconds": 0.0004668000001402106,
+        "model_usage": {
+          "input_tokens": 1770,
+          "output_tokens": 1407,
+          "total_tokens": 3177,
+          "calls": 3,
+          "estimated_cost_usd": null,
+          "source": "mock"
+        },
+        "estimated_api_cost_usd": null,
+        "actionability_score": 1.0,
+        "causal_overstatement_count": 0
+      },
+      "baseline_metrics": {
+        "evidence_support_rate": 1.0,
+        "unsupported_claim_count": 0,
+        "expected_issue_recall": 0.75,
+        "duplicate_finding_count": 0,
+        "critic_rejection_count": 0,
+        "critic_revision_count": 0,
+        "final_finding_count": 5,
+        "human_acceptance_score": 1.0,
+        "human_acceptance_source": "simulated",
+        "runtime_seconds": 0.00021579999884124845,
+        "model_usage": {
+          "input_tokens": 164,
+          "output_tokens": 1120,
+          "total_tokens": 1284,
+          "calls": 1,
+          "estimated_cost_usd": null,
+          "source": "mock"
+        },
+        "estimated_api_cost_usd": null,
+        "actionability_score": 1.0,
+        "causal_overstatement_count": 0
+      },
+      "multi_agent_report": {
+        "run_id": "multi-5dc45670-7251-48d7-811c-bc88cb17926a",
+        "created_at": "2026-07-17T19:41:59.520375Z",
+        "business_name": "Juniper Stitch Workshop",
+        "industry": "Upholstery business",
+        "provider_mode": "mock-rules-v1",
+        "mock_generated": true,
+        "evidence": {
+          "items": [
+            {
+              "evidence_id": "E001",
+              "source": "website_text",
+              "category": "Quote request",
+              "exact_quote": "For a quote, customers must email project photos and then call the shop.",
+              "observation": "The supplied website_text explicitly states this quote request detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E002",
+              "source": "website_text",
+              "category": "Quote request",
+              "exact_quote": "There is no quote request form.",
+              "observation": "The supplied website_text explicitly states this quote request detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E003",
+              "source": "website_text",
+              "category": "Call-to-action",
+              "exact_quote": "The contact page uses a generic Learn More button.",
+              "observation": "The supplied website_text explicitly states this call-to-action detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E004",
+              "source": "crm_notes",
+              "category": "Appointment booking",
+              "exact_quote": "The owner tracks inquiries manually in a notebook and does not use a CRM.",
+              "observation": "The supplied crm_notes explicitly states this appointment booking detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E005",
+              "source": "crm_notes",
+              "category": "Quote request",
+              "exact_quote": "Completed and open quotes are not separated.",
+              "observation": "The supplied crm_notes explicitly states this quote request detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E006",
+              "source": "lead_process_notes",
+              "category": "Automation",
+              "exact_quote": "Photo emails receive no automatic confirmation.",
+              "observation": "The supplied lead_process_notes explicitly states this automation detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E007",
+              "source": "lead_process_notes",
+              "category": "Follow-up process",
+              "exact_quote": "Follow-up happens when the owner remembers, and response time is sometimes two business days.",
+              "observation": "The supplied lead_process_notes explicitly states this follow-up process detail.",
+              "confidence": 0.98
+            }
+          ],
+          "provider_label": "mock-rules-v1",
+          "mock_generated": true
+        },
+        "analyst_findings": {
+          "findings": [
+            {
+              "finding_id": "F001",
+              "category": "Quote request",
+              "issue": "The quote-request flow asks prospects to switch channels or lacks structured intake.",
+              "supporting_evidence_ids": [
+                "E002"
+              ],
+              "recommendation": "Add a concise quote form that collects project type, timing, and preferred contact method.",
+              "metric_to_track": "Qualified quote requests per week",
+              "severity": "high",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E002 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            },
+            {
+              "finding_id": "F002",
+              "category": "Call-to-action",
+              "issue": "The primary call to action is not specific about the next step or expected outcome.",
+              "supporting_evidence_ids": [
+                "E003"
+              ],
+              "recommendation": "Replace the generic prompt with one task-specific action and state what happens after submission.",
+              "metric_to_track": "Primary CTA click-through rate",
+              "severity": "medium",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E003 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            },
+            {
+              "finding_id": "F003",
+              "category": "Appointment booking",
+              "issue": "The appointment flow requires an offline or staff-mediated step.",
+              "supporting_evidence_ids": [
+                "E004"
+              ],
+              "recommendation": "Test a self-service booking option while retaining the current assisted channel.",
+              "metric_to_track": "Booking completion rate",
+              "severity": "high",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E004 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            },
+            {
+              "finding_id": "F004",
+              "category": "Automation",
+              "issue": "A repetitive lead-handling step is performed manually.",
+              "supporting_evidence_ids": [
+                "E006"
+              ],
+              "recommendation": "Automate only the acknowledgment or task-creation step, retaining human approval for outreach.",
+              "metric_to_track": "Median time from inquiry to acknowledgment",
+              "severity": "medium",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E006 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            },
+            {
+              "finding_id": "F005",
+              "category": "Follow-up process",
+              "issue": "Follow-up is inconsistent or not tracked as a repeatable process.",
+              "supporting_evidence_ids": [
+                "E007"
+              ],
+              "recommendation": "Define a documented follow-up cadence with an owner, due date, and outcome status.",
+              "metric_to_track": "Percentage of new leads followed up within the target window",
+              "severity": "high",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E007 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            }
+          ],
+          "provider_label": "mock-rules-v1",
+          "mock_generated": true
+        },
+        "critic_reviews": {
+          "reviews": [
+            {
+              "finding_id": "F001",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            },
+            {
+              "finding_id": "F002",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            },
+            {
+              "finding_id": "F003",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            },
+            {
+              "finding_id": "F004",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            },
+            {
+              "finding_id": "F005",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            }
+          ],
+          "provider_label": "mock-rules-v1",
+          "mock_generated": true
+        },
+        "validated_findings": [
+          {
+            "finding_id": "F001",
+            "category": "Quote request",
+            "issue": "The quote-request flow asks prospects to switch channels or lacks structured intake.",
+            "supporting_evidence_ids": [
+              "E002"
+            ],
+            "recommendation": "Add a concise quote form that collects project type, timing, and preferred contact method.",
+            "metric_to_track": "Qualified quote requests per week",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E002 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          },
+          {
+            "finding_id": "F002",
+            "category": "Call-to-action",
+            "issue": "The primary call to action is not specific about the next step or expected outcome.",
+            "supporting_evidence_ids": [
+              "E003"
+            ],
+            "recommendation": "Replace the generic prompt with one task-specific action and state what happens after submission.",
+            "metric_to_track": "Primary CTA click-through rate",
+            "severity": "medium",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E003 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          },
+          {
+            "finding_id": "F003",
+            "category": "Appointment booking",
+            "issue": "The appointment flow requires an offline or staff-mediated step.",
+            "supporting_evidence_ids": [
+              "E004"
+            ],
+            "recommendation": "Test a self-service booking option while retaining the current assisted channel.",
+            "metric_to_track": "Booking completion rate",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E004 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          },
+          {
+            "finding_id": "F004",
+            "category": "Automation",
+            "issue": "A repetitive lead-handling step is performed manually.",
+            "supporting_evidence_ids": [
+              "E006"
+            ],
+            "recommendation": "Automate only the acknowledgment or task-creation step, retaining human approval for outreach.",
+            "metric_to_track": "Median time from inquiry to acknowledgment",
+            "severity": "medium",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E006 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          },
+          {
+            "finding_id": "F005",
+            "category": "Follow-up process",
+            "issue": "Follow-up is inconsistent or not tracked as a repeatable process.",
+            "supporting_evidence_ids": [
+              "E007"
+            ],
+            "recommendation": "Define a documented follow-up cadence with an owner, due date, and outcome status.",
+            "metric_to_track": "Percentage of new leads followed up within the target window",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E007 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          }
+        ],
+        "rejected_finding_ids": [],
+        "human_review_status": "Pending review",
+        "runtime_seconds": 0.0004668000001402106,
+        "model_usage": {
+          "input_tokens": 1770,
+          "output_tokens": 1407,
+          "total_tokens": 3177,
+          "calls": 3,
+          "estimated_cost_usd": null,
+          "source": "mock"
+        },
+        "execution_trace": [
+          "input_validated",
+          "evidence_agent",
+          "evidence_validated",
+          "conversion_analyst",
+          "critic_agent",
+          "critic_decisions_applied",
+          "validated_report_built",
+          "human_review_pending"
+        ],
+        "errors": [],
+        "external_actions_performed": false
+      },
+      "baseline_report": {
+        "run_id": "baseline-1ee787e5-fe30-434a-9e8e-6ebbde997b53",
+        "created_at": "2026-07-17T19:41:59.520610Z",
+        "business_name": "Juniper Stitch Workshop",
+        "industry": "Upholstery business",
+        "provider_mode": "mock-rules-v1",
+        "mock_generated": true,
+        "evidence": {
+          "items": [
+            {
+              "evidence_id": "E001",
+              "source": "website_text",
+              "category": "Quote request",
+              "exact_quote": "For a quote, customers must email project photos and then call the shop.",
+              "observation": "The supplied website_text explicitly states this quote request detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E002",
+              "source": "website_text",
+              "category": "Quote request",
+              "exact_quote": "There is no quote request form.",
+              "observation": "The supplied website_text explicitly states this quote request detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E003",
+              "source": "website_text",
+              "category": "Call-to-action",
+              "exact_quote": "The contact page uses a generic Learn More button.",
+              "observation": "The supplied website_text explicitly states this call-to-action detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E004",
+              "source": "crm_notes",
+              "category": "Appointment booking",
+              "exact_quote": "The owner tracks inquiries manually in a notebook and does not use a CRM.",
+              "observation": "The supplied crm_notes explicitly states this appointment booking detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E005",
+              "source": "crm_notes",
+              "category": "Quote request",
+              "exact_quote": "Completed and open quotes are not separated.",
+              "observation": "The supplied crm_notes explicitly states this quote request detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E006",
+              "source": "lead_process_notes",
+              "category": "Automation",
+              "exact_quote": "Photo emails receive no automatic confirmation.",
+              "observation": "The supplied lead_process_notes explicitly states this automation detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E007",
+              "source": "lead_process_notes",
+              "category": "Follow-up process",
+              "exact_quote": "Follow-up happens when the owner remembers, and response time is sometimes two business days.",
+              "observation": "The supplied lead_process_notes explicitly states this follow-up process detail.",
+              "confidence": 0.98
+            }
+          ],
+          "provider_label": "mock-rules-v1",
+          "mock_generated": true
+        },
+        "findings": [
+          {
+            "finding_id": "F001",
+            "category": "Quote request",
+            "issue": "The quote-request flow asks prospects to switch channels or lacks structured intake.",
+            "supporting_evidence_ids": [
+              "E002"
+            ],
+            "recommendation": "Add a concise quote form that collects project type, timing, and preferred contact method.",
+            "metric_to_track": "Qualified quote requests per week",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E002 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          },
+          {
+            "finding_id": "F002",
+            "category": "Call-to-action",
+            "issue": "The primary call to action is not specific about the next step or expected outcome.",
+            "supporting_evidence_ids": [
+              "E003"
+            ],
+            "recommendation": "Replace the generic prompt with one task-specific action and state what happens after submission.",
+            "metric_to_track": "Primary CTA click-through rate",
+            "severity": "medium",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E003 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          },
+          {
+            "finding_id": "F003",
+            "category": "Appointment booking",
+            "issue": "The appointment flow requires an offline or staff-mediated step.",
+            "supporting_evidence_ids": [
+              "E004"
+            ],
+            "recommendation": "Test a self-service booking option while retaining the current assisted channel.",
+            "metric_to_track": "Booking completion rate",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E004 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          },
+          {
+            "finding_id": "F004",
+            "category": "Automation",
+            "issue": "A repetitive lead-handling step is performed manually.",
+            "supporting_evidence_ids": [
+              "E006"
+            ],
+            "recommendation": "Automate only the acknowledgment or task-creation step, retaining human approval for outreach.",
+            "metric_to_track": "Median time from inquiry to acknowledgment",
+            "severity": "medium",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E006 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          },
+          {
+            "finding_id": "F005",
+            "category": "Follow-up process",
+            "issue": "Follow-up is inconsistent or not tracked as a repeatable process.",
+            "supporting_evidence_ids": [
+              "E007"
+            ],
+            "recommendation": "Define a documented follow-up cadence with an owner, due date, and outcome status.",
+            "metric_to_track": "Percentage of new leads followed up within the target window",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E007 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          }
+        ],
+        "human_review_status": "Pending review",
+        "runtime_seconds": 0.00021579999884124845,
+        "model_usage": {
+          "input_tokens": 164,
+          "output_tokens": 1120,
+          "total_tokens": 1284,
+          "calls": 1,
+          "estimated_cost_usd": null,
+          "source": "mock"
+        },
+        "execution_trace": [
+          "input_validated",
+          "single_agent_baseline",
+          "human_review_pending"
+        ],
+        "errors": [],
+        "external_actions_performed": false
+      },
+      "conclusion": "The measured metrics do not establish a multi-agent advantage for this case; review the full outputs and runtime tradeoff."
+    },
+    {
+      "case_id": "wellness_center",
+      "multi_agent_metrics": {
+        "evidence_support_rate": 1.0,
+        "unsupported_claim_count": 0,
+        "expected_issue_recall": 0.75,
+        "duplicate_finding_count": 0,
+        "critic_rejection_count": 0,
+        "critic_revision_count": 0,
+        "final_finding_count": 5,
+        "human_acceptance_score": 1.0,
+        "human_acceptance_source": "simulated",
+        "runtime_seconds": 0.0013393999979598448,
+        "model_usage": {
+          "input_tokens": 1863,
+          "output_tokens": 1453,
+          "total_tokens": 3316,
+          "calls": 3,
+          "estimated_cost_usd": null,
+          "source": "mock"
+        },
+        "estimated_api_cost_usd": null,
+        "actionability_score": 1.0,
+        "causal_overstatement_count": 0
+      },
+      "baseline_metrics": {
+        "evidence_support_rate": 1.0,
+        "unsupported_claim_count": 0,
+        "expected_issue_recall": 0.75,
+        "duplicate_finding_count": 0,
+        "critic_rejection_count": 0,
+        "critic_revision_count": 0,
+        "final_finding_count": 5,
+        "human_acceptance_score": 1.0,
+        "human_acceptance_source": "simulated",
+        "runtime_seconds": 0.00028279999969527125,
+        "model_usage": {
+          "input_tokens": 159,
+          "output_tokens": 1165,
+          "total_tokens": 1324,
+          "calls": 1,
+          "estimated_cost_usd": null,
+          "source": "mock"
+        },
+        "estimated_api_cost_usd": null,
+        "actionability_score": 1.0,
+        "causal_overstatement_count": 0
+      },
+      "multi_agent_report": {
+        "run_id": "multi-d2525fdc-5fe1-437c-83e0-9b8750a6ca25",
+        "created_at": "2026-07-17T19:41:59.522780Z",
+        "business_name": "Harbor Light Wellness Lab",
+        "industry": "Wellness center",
+        "provider_mode": "mock-rules-v1",
+        "mock_generated": true,
+        "evidence": {
+          "items": [
+            {
+              "evidence_id": "E001",
+              "source": "website_text",
+              "category": "Appointment booking",
+              "exact_quote": "New clients must call to book an appointment.",
+              "observation": "The supplied website_text explicitly states this appointment booking detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E002",
+              "source": "website_text",
+              "category": "Mobile usability indicator",
+              "exact_quote": "The mobile schedule button is not visible on smaller phone screens.",
+              "observation": "The supplied website_text explicitly states this mobile usability indicator detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E003",
+              "source": "website_text",
+              "category": "Call-to-action",
+              "exact_quote": "Contact us to get started.",
+              "observation": "The supplied website_text explicitly states this call-to-action detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E004",
+              "source": "crm_notes",
+              "category": "CRM usage",
+              "exact_quote": "The studio does not use a CRM.",
+              "observation": "The supplied crm_notes explicitly states this crm usage detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E005",
+              "source": "crm_notes",
+              "category": "CRM usage",
+              "exact_quote": "Client inquiries are copied manually into a spreadsheet.",
+              "observation": "The supplied crm_notes explicitly states this crm usage detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E006",
+              "source": "lead_process_notes",
+              "category": "Appointment booking",
+              "exact_quote": "Appointment reminders are sent manually.",
+              "observation": "The supplied lead_process_notes explicitly states this appointment booking detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E007",
+              "source": "lead_process_notes",
+              "category": "Response-time process",
+              "exact_quote": "If the coordinator is away, inquiries sometimes wait two business days for a response.",
+              "observation": "The supplied lead_process_notes explicitly states this response-time process detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E008",
+              "source": "lead_process_notes",
+              "category": "Automation",
+              "exact_quote": "No automatic confirmation is sent.",
+              "observation": "The supplied lead_process_notes explicitly states this automation detail.",
+              "confidence": 0.98
+            }
+          ],
+          "provider_label": "mock-rules-v1",
+          "mock_generated": true
+        },
+        "analyst_findings": {
+          "findings": [
+            {
+              "finding_id": "F001",
+              "category": "Mobile usability indicator",
+              "issue": "The supplied text indicates a possible mobile usability barrier.",
+              "supporting_evidence_ids": [
+                "E002"
+              ],
+              "recommendation": "Run a device-based usability check and simplify the affected interaction if confirmed.",
+              "metric_to_track": "Mobile inquiry completion rate",
+              "severity": "medium",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E002 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            },
+            {
+              "finding_id": "F002",
+              "category": "CRM usage",
+              "issue": "Lead status is stored in a system that does not provide a consistent pipeline view.",
+              "supporting_evidence_ids": [
+                "E004"
+              ],
+              "recommendation": "Pilot a minimal pipeline with stages, owner, next action, and last-contact date.",
+              "metric_to_track": "Percentage of open leads with a documented next action",
+              "severity": "medium",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E004 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            },
+            {
+              "finding_id": "F003",
+              "category": "Appointment booking",
+              "issue": "The appointment flow requires an offline or staff-mediated step.",
+              "supporting_evidence_ids": [
+                "E006"
+              ],
+              "recommendation": "Test a self-service booking option while retaining the current assisted channel.",
+              "metric_to_track": "Booking completion rate",
+              "severity": "high",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E006 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            },
+            {
+              "finding_id": "F004",
+              "category": "Response-time process",
+              "issue": "The stated response process may leave high-intent inquiries waiting.",
+              "supporting_evidence_ids": [
+                "E007"
+              ],
+              "recommendation": "Set a measurable response-time target and assign backup coverage for unanswered inquiries.",
+              "metric_to_track": "Median first-response time",
+              "severity": "high",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E007 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            },
+            {
+              "finding_id": "F005",
+              "category": "Automation",
+              "issue": "A repetitive lead-handling step is performed manually.",
+              "supporting_evidence_ids": [
+                "E008"
+              ],
+              "recommendation": "Automate only the acknowledgment or task-creation step, retaining human approval for outreach.",
+              "metric_to_track": "Median time from inquiry to acknowledgment",
+              "severity": "medium",
+              "confidence": 0.87,
+              "reasoning_summary": "Evidence E008 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+            }
+          ],
+          "provider_label": "mock-rules-v1",
+          "mock_generated": true
+        },
+        "critic_reviews": {
+          "reviews": [
+            {
+              "finding_id": "F001",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            },
+            {
+              "finding_id": "F002",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            },
+            {
+              "finding_id": "F003",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            },
+            {
+              "finding_id": "F004",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            },
+            {
+              "finding_id": "F005",
+              "status": "approved",
+              "explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+              "missing_evidence": [],
+              "revised_finding": null,
+              "critic_confidence": 0.96
+            }
+          ],
+          "provider_label": "mock-rules-v1",
+          "mock_generated": true
+        },
+        "validated_findings": [
+          {
+            "finding_id": "F001",
+            "category": "Mobile usability indicator",
+            "issue": "The supplied text indicates a possible mobile usability barrier.",
+            "supporting_evidence_ids": [
+              "E002"
+            ],
+            "recommendation": "Run a device-based usability check and simplify the affected interaction if confirmed.",
+            "metric_to_track": "Mobile inquiry completion rate",
+            "severity": "medium",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E002 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          },
+          {
+            "finding_id": "F002",
+            "category": "CRM usage",
+            "issue": "Lead status is stored in a system that does not provide a consistent pipeline view.",
+            "supporting_evidence_ids": [
+              "E004"
+            ],
+            "recommendation": "Pilot a minimal pipeline with stages, owner, next action, and last-contact date.",
+            "metric_to_track": "Percentage of open leads with a documented next action",
+            "severity": "medium",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E004 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          },
+          {
+            "finding_id": "F003",
+            "category": "Appointment booking",
+            "issue": "The appointment flow requires an offline or staff-mediated step.",
+            "supporting_evidence_ids": [
+              "E006"
+            ],
+            "recommendation": "Test a self-service booking option while retaining the current assisted channel.",
+            "metric_to_track": "Booking completion rate",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E006 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          },
+          {
+            "finding_id": "F004",
+            "category": "Response-time process",
+            "issue": "The stated response process may leave high-intent inquiries waiting.",
+            "supporting_evidence_ids": [
+              "E007"
+            ],
+            "recommendation": "Set a measurable response-time target and assign backup coverage for unanswered inquiries.",
+            "metric_to_track": "Median first-response time",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E007 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          },
+          {
+            "finding_id": "F005",
+            "category": "Automation",
+            "issue": "A repetitive lead-handling step is performed manually.",
+            "supporting_evidence_ids": [
+              "E008"
+            ],
+            "recommendation": "Automate only the acknowledgment or task-creation step, retaining human approval for outreach.",
+            "metric_to_track": "Median time from inquiry to acknowledgment",
+            "severity": "medium",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E008 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim.",
+            "critic_status": "approved",
+            "critic_explanation": "The finding is evidence-linked, specific, measurable, and avoids causal claims.",
+            "critic_confidence": 0.96
+          }
+        ],
+        "rejected_finding_ids": [],
+        "human_review_status": "Pending review",
+        "runtime_seconds": 0.0013393999979598448,
+        "model_usage": {
+          "input_tokens": 1863,
+          "output_tokens": 1453,
+          "total_tokens": 3316,
+          "calls": 3,
+          "estimated_cost_usd": null,
+          "source": "mock"
+        },
+        "execution_trace": [
+          "input_validated",
+          "evidence_agent",
+          "evidence_validated",
+          "conversion_analyst",
+          "critic_agent",
+          "critic_decisions_applied",
+          "validated_report_built",
+          "human_review_pending"
+        ],
+        "errors": [],
+        "external_actions_performed": false
+      },
+      "baseline_report": {
+        "run_id": "baseline-e5bab3b7-2ccb-4223-8925-8a4b0e4a2aa6",
+        "created_at": "2026-07-17T19:41:59.523092Z",
+        "business_name": "Harbor Light Wellness Lab",
+        "industry": "Wellness center",
+        "provider_mode": "mock-rules-v1",
+        "mock_generated": true,
+        "evidence": {
+          "items": [
+            {
+              "evidence_id": "E001",
+              "source": "website_text",
+              "category": "Appointment booking",
+              "exact_quote": "New clients must call to book an appointment.",
+              "observation": "The supplied website_text explicitly states this appointment booking detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E002",
+              "source": "website_text",
+              "category": "Mobile usability indicator",
+              "exact_quote": "The mobile schedule button is not visible on smaller phone screens.",
+              "observation": "The supplied website_text explicitly states this mobile usability indicator detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E003",
+              "source": "website_text",
+              "category": "Call-to-action",
+              "exact_quote": "Contact us to get started.",
+              "observation": "The supplied website_text explicitly states this call-to-action detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E004",
+              "source": "crm_notes",
+              "category": "CRM usage",
+              "exact_quote": "The studio does not use a CRM.",
+              "observation": "The supplied crm_notes explicitly states this crm usage detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E005",
+              "source": "crm_notes",
+              "category": "CRM usage",
+              "exact_quote": "Client inquiries are copied manually into a spreadsheet.",
+              "observation": "The supplied crm_notes explicitly states this crm usage detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E006",
+              "source": "lead_process_notes",
+              "category": "Appointment booking",
+              "exact_quote": "Appointment reminders are sent manually.",
+              "observation": "The supplied lead_process_notes explicitly states this appointment booking detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E007",
+              "source": "lead_process_notes",
+              "category": "Response-time process",
+              "exact_quote": "If the coordinator is away, inquiries sometimes wait two business days for a response.",
+              "observation": "The supplied lead_process_notes explicitly states this response-time process detail.",
+              "confidence": 0.98
+            },
+            {
+              "evidence_id": "E008",
+              "source": "lead_process_notes",
+              "category": "Automation",
+              "exact_quote": "No automatic confirmation is sent.",
+              "observation": "The supplied lead_process_notes explicitly states this automation detail.",
+              "confidence": 0.98
+            }
+          ],
+          "provider_label": "mock-rules-v1",
+          "mock_generated": true
+        },
+        "findings": [
+          {
+            "finding_id": "F001",
+            "category": "Mobile usability indicator",
+            "issue": "The supplied text indicates a possible mobile usability barrier.",
+            "supporting_evidence_ids": [
+              "E002"
+            ],
+            "recommendation": "Run a device-based usability check and simplify the affected interaction if confirmed.",
+            "metric_to_track": "Mobile inquiry completion rate",
+            "severity": "medium",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E002 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          },
+          {
+            "finding_id": "F002",
+            "category": "CRM usage",
+            "issue": "Lead status is stored in a system that does not provide a consistent pipeline view.",
+            "supporting_evidence_ids": [
+              "E004"
+            ],
+            "recommendation": "Pilot a minimal pipeline with stages, owner, next action, and last-contact date.",
+            "metric_to_track": "Percentage of open leads with a documented next action",
+            "severity": "medium",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E004 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          },
+          {
+            "finding_id": "F003",
+            "category": "Appointment booking",
+            "issue": "The appointment flow requires an offline or staff-mediated step.",
+            "supporting_evidence_ids": [
+              "E006"
+            ],
+            "recommendation": "Test a self-service booking option while retaining the current assisted channel.",
+            "metric_to_track": "Booking completion rate",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E006 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          },
+          {
+            "finding_id": "F004",
+            "category": "Response-time process",
+            "issue": "The stated response process may leave high-intent inquiries waiting.",
+            "supporting_evidence_ids": [
+              "E007"
+            ],
+            "recommendation": "Set a measurable response-time target and assign backup coverage for unanswered inquiries.",
+            "metric_to_track": "Median first-response time",
+            "severity": "high",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E007 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          },
+          {
+            "finding_id": "F005",
+            "category": "Automation",
+            "issue": "A repetitive lead-handling step is performed manually.",
+            "supporting_evidence_ids": [
+              "E008"
+            ],
+            "recommendation": "Automate only the acknowledgment or task-creation step, retaining human approval for outreach.",
+            "metric_to_track": "Median time from inquiry to acknowledgment",
+            "severity": "medium",
+            "confidence": 0.87,
+            "reasoning_summary": "Evidence E008 directly describes the current process; the recommendation is a bounded test, not a causal or revenue claim."
+          }
+        ],
+        "human_review_status": "Pending review",
+        "runtime_seconds": 0.00028279999969527125,
+        "model_usage": {
+          "input_tokens": 159,
+          "output_tokens": 1165,
+          "total_tokens": 1324,
+          "calls": 1,
+          "estimated_cost_usd": null,
+          "source": "mock"
+        },
+        "execution_trace": [
+          "input_validated",
+          "single_agent_baseline",
+          "human_review_pending"
+        ],
+        "errors": [],
+        "external_actions_performed": false
+      },
+      "conclusion": "The measured metrics do not establish a multi-agent advantage for this case; review the full outputs and runtime tradeoff."
+    }
+  ],
+  "aggregate_table": [
+    {
+      "case_id": "hvac_company",
+      "approach": "multi_agent",
+      "evidence_support_rate": 1.0,
+      "expected_issue_recall": 0.75,
+      "unsupported_claim_count": 0,
+      "duplicate_finding_count": 0,
+      "critic_rejection_count": 0,
+      "critic_revision_count": 0,
+      "final_finding_count": 4,
+      "actionability_score": 1.0,
+      "causal_overstatement_count": 0,
+      "human_acceptance_score": 1.0,
+      "runtime_seconds": 0.0010256999994453508,
+      "estimated_api_cost_usd": null
+    },
+    {
+      "case_id": "hvac_company",
+      "approach": "single_agent",
+      "evidence_support_rate": 1.0,
+      "expected_issue_recall": 0.75,
+      "unsupported_claim_count": 0,
+      "duplicate_finding_count": 0,
+      "critic_rejection_count": 0,
+      "critic_revision_count": 0,
+      "final_finding_count": 4,
+      "actionability_score": 1.0,
+      "causal_overstatement_count": 0,
+      "human_acceptance_score": 1.0,
+      "runtime_seconds": 0.0002663000013853889,
+      "estimated_api_cost_usd": null
+    },
+    {
+      "case_id": "professional_services",
+      "approach": "multi_agent",
+      "evidence_support_rate": 1.0,
+      "expected_issue_recall": 1.0,
+      "unsupported_claim_count": 0,
+      "duplicate_finding_count": 0,
+      "critic_rejection_count": 0,
+      "critic_revision_count": 0,
+      "final_finding_count": 6,
+      "actionability_score": 1.0,
+      "causal_overstatement_count": 0,
+      "human_acceptance_score": 1.0,
+      "runtime_seconds": 0.0005555999996431638,
+      "estimated_api_cost_usd": null
+    },
+    {
+      "case_id": "professional_services",
+      "approach": "single_agent",
+      "evidence_support_rate": 1.0,
+      "expected_issue_recall": 1.0,
+      "unsupported_claim_count": 0,
+      "duplicate_finding_count": 0,
+      "critic_rejection_count": 0,
+      "critic_revision_count": 0,
+      "final_finding_count": 6,
+      "actionability_score": 1.0,
+      "causal_overstatement_count": 0,
+      "human_acceptance_score": 1.0,
+      "runtime_seconds": 0.00024290000146720558,
+      "estimated_api_cost_usd": null
+    },
+    {
+      "case_id": "restaurant",
+      "approach": "multi_agent",
+      "evidence_support_rate": 1.0,
+      "expected_issue_recall": 0.5,
+      "unsupported_claim_count": 0,
+      "duplicate_finding_count": 0,
+      "critic_rejection_count": 0,
+      "critic_revision_count": 0,
+      "final_finding_count": 3,
+      "actionability_score": 1.0,
+      "causal_overstatement_count": 0,
+      "human_acceptance_score": 1.0,
+      "runtime_seconds": 0.0004081999977643136,
+      "estimated_api_cost_usd": null
+    },
+    {
+      "case_id": "restaurant",
+      "approach": "single_agent",
+      "evidence_support_rate": 1.0,
+      "expected_issue_recall": 0.5,
+      "unsupported_claim_count": 0,
+      "duplicate_finding_count": 0,
+      "critic_rejection_count": 0,
+      "critic_revision_count": 0,
+      "final_finding_count": 3,
+      "actionability_score": 1.0,
+      "causal_overstatement_count": 0,
+      "human_acceptance_score": 1.0,
+      "runtime_seconds": 0.00021879999985685572,
+      "estimated_api_cost_usd": null
+    },
+    {
+      "case_id": "retail_business",
+      "approach": "multi_agent",
+      "evidence_support_rate": 1.0,
+      "expected_issue_recall": 0.75,
+      "unsupported_claim_count": 0,
+      "duplicate_finding_count": 0,
+      "critic_rejection_count": 0,
+      "critic_revision_count": 0,
+      "final_finding_count": 6,
+      "actionability_score": 1.0,
+      "causal_overstatement_count": 0,
+      "human_acceptance_score": 1.0,
+      "runtime_seconds": 0.0005371000006562099,
+      "estimated_api_cost_usd": null
+    },
+    {
+      "case_id": "retail_business",
+      "approach": "single_agent",
+      "evidence_support_rate": 1.0,
+      "expected_issue_recall": 0.75,
+      "unsupported_claim_count": 0,
+      "duplicate_finding_count": 0,
+      "critic_rejection_count": 0,
+      "critic_revision_count": 0,
+      "final_finding_count": 6,
+      "actionability_score": 1.0,
+      "causal_overstatement_count": 0,
+      "human_acceptance_score": 1.0,
+      "runtime_seconds": 0.00026340000113123097,
+      "estimated_api_cost_usd": null
+    },
+    {
+      "case_id": "upholstery_business",
+      "approach": "multi_agent",
+      "evidence_support_rate": 1.0,
+      "expected_issue_recall": 0.75,
+      "unsupported_claim_count": 0,
+      "duplicate_finding_count": 0,
+      "critic_rejection_count": 0,
+      "critic_revision_count": 0,
+      "final_finding_count": 5,
+      "actionability_score": 1.0,
+      "causal_overstatement_count": 0,
+      "human_acceptance_score": 1.0,
+      "runtime_seconds": 0.0004668000001402106,
+      "estimated_api_cost_usd": null
+    },
+    {
+      "case_id": "upholstery_business",
+      "approach": "single_agent",
+      "evidence_support_rate": 1.0,
+      "expected_issue_recall": 0.75,
+      "unsupported_claim_count": 0,
+      "duplicate_finding_count": 0,
+      "critic_rejection_count": 0,
+      "critic_revision_count": 0,
+      "final_finding_count": 5,
+      "actionability_score": 1.0,
+      "causal_overstatement_count": 0,
+      "human_acceptance_score": 1.0,
+      "runtime_seconds": 0.00021579999884124845,
+      "estimated_api_cost_usd": null
+    },
+    {
+      "case_id": "wellness_center",
+      "approach": "multi_agent",
+      "evidence_support_rate": 1.0,
+      "expected_issue_recall": 0.75,
+      "unsupported_claim_count": 0,
+      "duplicate_finding_count": 0,
+      "critic_rejection_count": 0,
+      "critic_revision_count": 0,
+      "final_finding_count": 5,
+      "actionability_score": 1.0,
+      "causal_overstatement_count": 0,
+      "human_acceptance_score": 1.0,
+      "runtime_seconds": 0.0013393999979598448,
+      "estimated_api_cost_usd": null
+    },
+    {
+      "case_id": "wellness_center",
+      "approach": "single_agent",
+      "evidence_support_rate": 1.0,
+      "expected_issue_recall": 0.75,
+      "unsupported_claim_count": 0,
+      "duplicate_finding_count": 0,
+      "critic_rejection_count": 0,
+      "critic_revision_count": 0,
+      "final_finding_count": 5,
+      "actionability_score": 1.0,
+      "causal_overstatement_count": 0,
+      "human_acceptance_score": 1.0,
+      "runtime_seconds": 0.00028279999969527125,
+      "estimated_api_cost_usd": null
+    }
+  ],
+  "conclusion": "Across this synthetic suite, the measured support and recall metrics do not establish that the multi-agent workflow is better than the single-agent baseline."
+}

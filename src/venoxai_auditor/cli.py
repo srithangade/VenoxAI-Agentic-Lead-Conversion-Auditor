@@ -68,7 +68,7 @@ def evaluation_main(argv: list[str] | None = None) -> int:
         print("case                 approach      support  recall  findings  runtime")
         for row in suite.aggregate_table:
             print(
-                f"{str(row['case_id']):20} {str(row['approach']):13} "
+                f"{row['case_id']!s:20} {row['approach']!s:13} "
                 f"{float(row['evidence_support_rate']):7.2f} "
                 f"{float(row['expected_issue_recall']):7.2f} "
                 f"{int(row['final_finding_count']):8d} "
@@ -107,4 +107,3 @@ def _print_audit_summary(bundle) -> None:
     print(f"Single-agent baseline: {len(baseline.findings)} findings")
     print(f"Human-review status: {multi.human_review_status.value}")
     print(bundle.comparison.conclusion)
-
