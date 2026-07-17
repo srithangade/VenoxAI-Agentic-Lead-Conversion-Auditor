@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Streamlit interface screenshot placeholder</title>
+  <desc id="desc">A neutral placeholder to be replaced after a reviewer runs the local application.</desc>
+  <rect width="1200" height="675" fill="#f2f7f8"/>
+  <rect x="36" y="36" width="1128" height="603" rx="18" fill="#ffffff" stroke="#b8cbd0" stroke-width="3"/>
+  <rect x="36" y="36" width="250" height="603" rx="18" fill="#173d43"/>
+  <circle cx="78" cy="84" r="16" fill="#55c2b8"/>
+  <text x="108" y="94" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#ffffff">VenoxAI Auditor</text>
+  <text x="345" y="176" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#173d43">Streamlit screenshot placeholder</text>
+  <text x="345" y="230" font-family="Arial, sans-serif" font-size="23" fill="#4b6469">Run streamlit run app.py, review the local UI, then replace this file.</text>
+  <rect x="345" y="290" width="220" height="118" rx="12" fill="#eef5f6" stroke="#cbdadd"/>
+  <rect x="588" y="290" width="220" height="118" rx="12" fill="#eef5f6" stroke="#cbdadd"/>
+  <rect x="831" y="290" width="220" height="118" rx="12" fill="#eef5f6" stroke="#cbdadd"/>
+  <text x="389" y="346" font-family="Arial, sans-serif" font-size="18" fill="#4b6469">Evidence</text>
+  <text x="632" y="346" font-family="Arial, sans-serif" font-size="18" fill="#4b6469">Critic gate</text>
+  <text x="875" y="346" font-family="Arial, sans-serif" font-size="18" fill="#4b6469">Comparison</text>
+  <text x="345" y="528" font-family="Arial, sans-serif" font-size="19" fill="#61797e">No fabricated product screenshot is included.</text>
+</svg>

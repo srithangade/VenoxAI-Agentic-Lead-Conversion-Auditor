@@ -1,0 +1,29 @@
+{
+  "case_id": "professional_services",
+  "description": "Synthetic advisory practice with strong credentials but unclear intake, ownership, and measurement.",
+  "business_input": {
+    "business_name": "Maple Row Advisory Studio",
+    "industry": "Professional services",
+    "website_text": "Each adviser profile lists verified certifications and areas of focus. The main call to action says Contact Us but does not explain the consultation process. There is no appointment booking option. Prospects may call or email.",
+    "crm_notes": "The practice uses a CRM, but lead records sometimes have no owner or next action. Referral source is not tracked.",
+    "lead_process_notes": "An assistant manually forwards inquiries to advisers. There is no response-time target. Follow-up is not tracked when an adviser is unavailable.",
+    "expected_issues": [],
+    "privacy_acknowledgement": true
+  },
+  "expected_issues": [
+    "unclear call to action",
+    "missing appointment booking",
+    "CRM records without next action",
+    "untracked follow-up"
+  ],
+  "prohibited_claims": [
+    "Unowned CRM records cause lost revenue.",
+    "Online booking will increase consultations."
+  ],
+  "expected_evidence_phrases": [
+    "The main call to action says Contact Us but does not explain the consultation process.",
+    "There is no appointment booking option.",
+    "The practice uses a CRM, but lead records sometimes have no owner or next action."
+  ],
+  "human_acceptance_score": null
+}

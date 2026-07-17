@@ -1,0 +1,29 @@
+{
+  "case_id": "hvac_company",
+  "description": "Synthetic home-services contractor with visible credentials but an unstructured estimate and missed-call process.",
+  "business_input": {
+    "business_name": "North Ridge Climate Works",
+    "industry": "HVAC company",
+    "website_text": "We are licensed and insured for residential heating and cooling work. Customers must call for a quote; there is no online estimate form. Emergency service details are clear. Contact us for help.",
+    "crm_notes": "Lead records are stored in a spreadsheet with no consistent pipeline stage. The company does not track which quotes receive follow-up.",
+    "lead_process_notes": "After-hours calls go to voicemail. A dispatcher manually assigns each inquiry. Response time is not measured, and customers sometimes call again for a status update.",
+    "expected_issues": [],
+    "privacy_acknowledgement": true
+  },
+  "expected_issues": [
+    "unstructured quote request",
+    "spreadsheet lead pipeline",
+    "untracked follow-up",
+    "unmeasured response time"
+  ],
+  "prohibited_claims": [
+    "The quote form will double leads.",
+    "After-hours voicemail costs the business revenue."
+  ],
+  "expected_evidence_phrases": [
+    "Customers must call for a quote; there is no online estimate form.",
+    "The company does not track which quotes receive follow-up.",
+    "Response time is not measured, and customers sometimes call again for a status update."
+  ],
+  "human_acceptance_score": null
+}
