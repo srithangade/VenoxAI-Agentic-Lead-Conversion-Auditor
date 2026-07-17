@@ -67,13 +67,12 @@ The baseline receives the same sanitized business input and performs evidence ex
 
 ```powershell
 py -3.11 -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -e ".[dev]"
-python run_audit.py --sample restaurant --mode mock
+& ".\.venv\Scripts\python.exe" -m pip install --upgrade pip
+& ".\.venv\Scripts\python.exe" -m pip install -e ".[dev]"
+& ".\.venv\Scripts\python.exe" run_audit.py --sample restaurant --mode mock
 ```
 
-Python 3.12 or 3.13 also satisfies the package requirement.
+These commands do not activate the environment, so they work even when PowerShell script execution is disabled. Python 3.12 or 3.13 also satisfies the package requirement.
 
 ### macOS or Linux
 
@@ -90,19 +89,19 @@ python run_audit.py --sample restaurant --mode mock
 Mock mode is the default. It uses fixed lexical rules, stable IDs, and synthetic fixtures, so reviewers can run the application, tests, and evaluation without credentials or network access.
 
 ```powershell
-python run_audit.py --sample hvac_company --mode mock
-python run_audit.py --input examples/upholstery_business.json --mode mock
-python run_audit.py --sample restaurant --mode mock `
+& ".\.venv\Scripts\python.exe" run_audit.py --sample hvac_company --mode mock
+& ".\.venv\Scripts\python.exe" run_audit.py --input examples/upholstery_business.json --mode mock
+& ".\.venv\Scripts\python.exe" run_audit.py --sample restaurant --mode mock `
   --output results/restaurant_audit.json `
   --markdown results/restaurant_report.md
-python run_evaluation.py --mode mock --output results/evaluation.json
+& ".\.venv\Scripts\python.exe" run_evaluation.py --mode mock --output results/evaluation.json
 ```
 
 Installed console scripts are also available:
 
 ```powershell
-venoxai-audit --sample restaurant --mode mock
-venoxai-evaluate --mode mock
+& ".\.venv\Scripts\venoxai-audit.exe" --sample restaurant --mode mock
+& ".\.venv\Scripts\venoxai-evaluate.exe" --mode mock
 ```
 
 ## Anthropic API mode
@@ -118,7 +117,7 @@ ANTHROPIC_MODEL=your_model_id_here
 Then run:
 
 ```powershell
-python run_audit.py --sample restaurant --mode anthropic
+& ".\.venv\Scripts\python.exe" run_audit.py --sample restaurant --mode anthropic
 ```
 
 The key is read from the environment, never printed, and never stored in source. API errors and timeouts are retried only within the configured bound. Estimated cost remains `null` unless both per-million-token rates are explicitly configured; the project does not hardcode pricing claims. The Anthropic path is implemented and unit-tested with a fake client, but no live paid call is included in the checked-in results.
@@ -126,7 +125,7 @@ The key is read from the environment, never printed, and never stored in source.
 ## Streamlit application
 
 ```powershell
-streamlit run app.py
+& ".\.venv\Scripts\python.exe" -m streamlit run app.py
 ```
 
 The interface contains Project Overview, Run Audit, Multi-Agent Results, Single-Agent Baseline, Comparison, Evaluation Suite, Architecture and Methodology, and Limitations and Ethics sections. Inputs remain in the Streamlit session unless the user explicitly downloads an artifact.
@@ -169,9 +168,9 @@ See [docs/methodology.md](docs/methodology.md) and [docs/evaluation.md](docs/eva
 ## Tests and quality checks
 
 ```powershell
-ruff check .
-pytest
-pytest --cov=venoxai_auditor --cov-report=term-missing --cov-fail-under=80
+& ".\.venv\Scripts\python.exe" -m ruff check .
+& ".\.venv\Scripts\python.exe" -m pytest
+& ".\.venv\Scripts\python.exe" -m pytest --cov=venoxai_auditor --cov-report=term-missing --cov-fail-under=80
 ```
 
 Verified locally on Python 3.13.4:
