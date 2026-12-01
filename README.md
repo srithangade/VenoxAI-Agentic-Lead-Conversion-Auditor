@@ -8,7 +8,9 @@ A Python research prototype that tests whether specialist agents produce more gr
 
 The system extracts verbatim evidence from supplied website copy and process notes, validates every quote, and asks a critic to review evidence-linked recommendations. Both approaches receive the same input and use the same report schemas. A human reviews the output before it is used.
 
-**Initial result.** In deterministic mock mode, both approaches achieved 100% evidence support and averaged 75% expected-issue recall across the six synthetic cases. The result describes how the two implementations behaved under the same offline rules.
+**Initial result.** In deterministic mock mode, every finding from both approaches cited valid evidence IDs, and both averaged 75% lexical expected-issue recall across six synthetic cases. The reference check validates that the cited IDs exist.
+
+![Streamlit demo showing nine extracted evidence items, three critic approvals, and three validated findings for the synthetic restaurant.](docs/images/streamlit-audit-results.png)
 
 ## Quick start
 
@@ -44,8 +46,6 @@ Use the same virtual environment as the quick start. On Windows PowerShell, use 
 1. Open **Run Audit** and select **restaurant** under **Starting point**.
 2. Keep the default **mock** provider, confirm the sample is synthetic, and select **Run both audit approaches**.
 3. Open **Multi-Agent Results** to inspect the nine evidence items and three validated findings. Open **Comparison** to see both approaches assessed together.
-
-![Streamlit demo showing nine extracted evidence items, three critic approvals, and three validated findings for the synthetic restaurant.](docs/images/streamlit-audit-results.png)
 
 ## System architecture
 
@@ -155,9 +155,9 @@ Metrics are calculated without a hidden model grader:
 
 | Metric | Operational definition |
 |---|---|
-| Evidence support rate | Findings with at least one reference and no reference outside the report evidence |
-| Unsupported claim count | Findings failing the support test |
-| Expected issue recall | Expected issues matched to finding text by documented token overlap |
+| Valid evidence reference rate | Findings with at least one reference and no reference outside the report evidence |
+| Missing or invalid evidence reference count | Findings with no reference or a reference outside the report evidence |
+| Lexical expected-issue recall | Expected issues matched to finding text by documented token overlap |
 | Duplicate finding count | Later issues with Jaccard similarity at or above 0.70 |
 | Critic rejection/revision count | Multi-agent critic decisions; zero for the baseline |
 | Human acceptance | Manually supplied when present; otherwise clearly labeled simulated |
