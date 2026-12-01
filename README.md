@@ -1,18 +1,35 @@
 # VenoxAI Agentic Lead Conversion Auditor
 
-> A reproducible Python research prototype that compares an evidence-gated, role-specialized lead-conversion audit with a fair single-agent baseline.
+A Python research prototype that tests whether specialist agents produce more grounded small-business conversion audits than a single-agent baseline.
 
-**Author:** Srithan Gade — Junior at Lenape High School; Founder of VenoxAI
+[Sample audit report](results/sample_restaurant_report.md) · [Six-case evaluation output](results/sample_evaluation.json) · [Technical summary](docs/portfolio_summary.md)
 
-## Research question
+The system extracts verbatim evidence from supplied website copy and process notes, validates every quote, and asks a critic to review evidence-linked recommendations. Both approaches receive the same input and use the same report schemas. A human reviews the output before it is used.
 
-Does a role-specialized multi-agent workflow produce more grounded, accurate, and actionable small-business conversion audits than a single-agent baseline?
+**Initial result.** Across six synthetic cases, both approaches scored equally on evidence support and expected-issue recall in deterministic mock mode. The checked-in results come from this offline baseline comparison.
 
-This repository is designed as research software, not an autonomous sales product. It accepts website copy and optional sanitized process notes, preserves directly quoted evidence, proposes measurable conversion improvements, subjects every multi-agent finding to a critic, and leaves the result in **Pending review**. It never sends email, changes a CRM, contacts a business, scrapes a live website, or publishes a report.
+## Quick start
 
-## Why this matters
+### Windows PowerShell
 
-Small-business conversion advice often mixes observation, inference, and confident-sounding speculation. This project makes those boundaries inspectable. Evidence has source-addressable IDs; findings must reference those IDs; a critic can approve, revise, or reject each finding; and a transparent evaluation harness compares the resulting report with a capable one-call baseline. The design makes it possible to test agent specialization rather than assuming it helps.
+```powershell
+py -3.11 -m venv .venv
+& ".\.venv\Scripts\python.exe" -m pip install --upgrade pip
+& ".\.venv\Scripts\python.exe" -m pip install -e ".[dev]"
+& ".\.venv\Scripts\python.exe" run_audit.py --sample restaurant --mode mock
+```
+
+These commands do not activate the environment, so they work even when PowerShell script execution is disabled. Python 3.12 or 3.13 also satisfies the package requirement.
+
+### macOS or Linux
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e '.[dev]'
+python run_audit.py --sample restaurant --mode mock
+```
 
 ## System architecture
 
@@ -33,7 +50,7 @@ flowchart LR
     EE --> CM["Comparison Metrics"]
 ```
 
-Deterministic Python—not an agent framework—controls the stage order, maximum findings, retry counts, validation, stopping conditions, run IDs, timestamps, and runtime tracking.
+Python controls the stage order, maximum findings, retry counts, validation, stopping conditions, run IDs, timestamps, and runtime tracking.
 
 ### Multi-agent workflow
 
@@ -55,34 +72,11 @@ The baseline receives the same sanitized business input and performs evidence ex
 - Evidence, analyst, critic, and baseline roles in separate modules
 - Exact quote validation and critic-gated final reports
 - JSON and Markdown exports only when explicitly requested
-- Streamlit application with all eight requested research sections and download controls
+- Streamlit interface with audit results, comparison metrics, and report downloads
 - CLI sample audits and six-case evaluation runner
 - Six realistic, sanitized synthetic cases
 - Rule-based support, recall, duplicate, actionability, causal-overstatement, runtime, usage, cost, and acceptance metrics
 - 31 offline tests covering schemas, agents, critic safety, orchestration order, retries, metrics, CLI execution, exports, and privacy guardrails
-
-## Quick start
-
-### Windows PowerShell
-
-```powershell
-py -3.11 -m venv .venv
-& ".\.venv\Scripts\python.exe" -m pip install --upgrade pip
-& ".\.venv\Scripts\python.exe" -m pip install -e ".[dev]"
-& ".\.venv\Scripts\python.exe" run_audit.py --sample restaurant --mode mock
-```
-
-These commands do not activate the environment, so they work even when PowerShell script execution is disabled. Python 3.12 or 3.13 also satisfies the package requirement.
-
-### macOS or Linux
-
-```bash
-python3.11 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -e '.[dev]'
-python run_audit.py --sample restaurant --mode mock
-```
 
 ## Mock mode
 
@@ -143,8 +137,6 @@ Human-review status: Pending review
 The measured metrics do not establish a multi-agent advantage for this case.
 ```
 
-The six-case mock suite likewise did **not** establish that the multi-agent workflow is better than the baseline. Equal deterministic rules produced equal support and recall in this initial benchmark. That null result is retained rather than rewritten as a success claim.
-
 ## Evaluation methodology
 
 The suite covers restaurant, wellness, HVAC, upholstery, professional services, and local retail scenarios. Each case includes multiple conversion issues, one existing strength, an ambiguous point, a process/CRM limitation, human-defined expected issues, exact evidence phrases, and prohibited unsupported claims.
@@ -173,14 +165,13 @@ See [docs/methodology.md](docs/methodology.md) and [docs/evaluation.md](docs/eva
 & ".\.venv\Scripts\python.exe" -m pytest --cov=venoxai_auditor --cov-report=term-missing --cov-fail-under=80
 ```
 
-Verified locally on Python 3.13.4:
+Verified locally on Python 3.12:
 
 - Ruff: passed
 - pytest: **31 passed**
 - branch-aware coverage: **88.65%**
 - mock sample CLI: passed
 - six-case mock evaluation CLI: passed
-- Streamlit headless startup: see the verification notes in the final repository handoff
 
 ## Repository structure
 
@@ -203,12 +194,6 @@ venoxai-agentic-lead-auditor/
 │   └── cli.py                     # Installed entry points
 └── tests/                         # Offline unit and end-to-end tests
 ```
-
-## Screenshot placeholder
-
-![Streamlit interface screenshot placeholder](docs/images/streamlit-placeholder.svg)
-
-The placeholder avoids presenting a fabricated UI capture. A real screenshot can be added after a reviewer runs the local Streamlit application.
 
 ## Ethical and privacy considerations
 
