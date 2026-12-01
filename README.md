@@ -1,12 +1,14 @@
 # VenoxAI Agentic Lead Conversion Auditor
 
+[![Python checks](https://github.com/srithangade/VenoxAI-Agentic-Lead-Conversion-Auditor/actions/workflows/checks.yml/badge.svg)](https://github.com/srithangade/VenoxAI-Agentic-Lead-Conversion-Auditor/actions/workflows/checks.yml)
+
 A Python research prototype that tests whether specialist agents produce more grounded small-business conversion audits than a single-agent baseline.
 
-[Sample audit report](results/sample_restaurant_report.md) · [Six-case evaluation output](results/sample_evaluation.json) · [Technical summary](docs/portfolio_summary.md)
+[Run the demo](#streamlit-demo) · [Sample audit report](results/sample_restaurant_report.md) · [Six-case evaluation output](results/sample_evaluation.json) · [Technical summary](docs/portfolio_summary.md)
 
 The system extracts verbatim evidence from supplied website copy and process notes, validates every quote, and asks a critic to review evidence-linked recommendations. Both approaches receive the same input and use the same report schemas. A human reviews the output before it is used.
 
-**Initial result.** Across six synthetic cases, both approaches scored equally on evidence support and expected-issue recall in deterministic mock mode. The checked-in results come from this offline baseline comparison.
+**Initial result.** In deterministic mock mode, both approaches achieved 100% evidence support and averaged 75% expected-issue recall across the six synthetic cases. The result describes how the two implementations behaved under the same offline rules.
 
 ## Quick start
 
@@ -31,6 +33,20 @@ python -m pip install -e '.[dev]'
 python run_audit.py --sample restaurant --mode mock
 ```
 
+## Streamlit demo
+
+```bash
+python -m streamlit run app.py
+```
+
+Use the same virtual environment as the quick start. On Windows PowerShell, use `& ".\.venv\Scripts\python.exe" -m streamlit run app.py`.
+
+1. Open **Run Audit** and select **restaurant** under **Starting point**.
+2. Keep the default **mock** provider, confirm the sample is synthetic, and select **Run both audit approaches**.
+3. Open **Multi-Agent Results** to inspect the nine evidence items and three validated findings. Open **Comparison** to see both approaches assessed together.
+
+![Streamlit demo showing nine extracted evidence items, three critic approvals, and three validated findings for the synthetic restaurant.](docs/images/streamlit-audit-results.png)
+
 ## System architecture
 
 ```mermaid
@@ -51,6 +67,8 @@ flowchart LR
 ```
 
 Python controls the stage order, maximum findings, retry counts, validation, stopping conditions, run IDs, timestamps, and runtime tracking.
+
+Start with the [orchestrator](src/venoxai_auditor/orchestrator.py) for the fixed execution sequence and the evidence and critic gates. The [evaluation metrics](src/venoxai_auditor/evaluation/metrics.py) and [orchestrator tests](tests/test_orchestrator.py) show how the implementation measures and checks the results.
 
 ### Multi-agent workflow
 
@@ -115,14 +133,6 @@ Then run:
 ```
 
 The key is read from the environment, never printed, and never stored in source. API errors and timeouts are retried only within the configured bound. Estimated cost remains `null` unless both per-million-token rates are explicitly configured; the project does not hardcode pricing claims. The Anthropic path is implemented and unit-tested with a fake client, but no live paid call is included in the checked-in results.
-
-## Streamlit application
-
-```powershell
-& ".\.venv\Scripts\python.exe" -m streamlit run app.py
-```
-
-The interface contains Project Overview, Run Audit, Multi-Agent Results, Single-Agent Baseline, Comparison, Evaluation Suite, Architecture and Methodology, and Limitations and Ethics sections. Inputs remain in the Streamlit session unless the user explicitly downloads an artifact.
 
 ## Example verified mock output
 
